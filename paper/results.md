@@ -88,3 +88,38 @@ measure final test performance. In a separate 1,024-design mesh study,
 the median absolute first-ply change on refinement was 7.49%. Agreement
 with the screening mesh alone therefore cannot establish physical
 accuracy or transfer to progressive failure.
+
+## Fixed-condition inverse screening
+
+To separate design ranking from the effects of hole shape and loading,
+we held the circular opening radius at 10 mm, selected the thin 12-ply
+base and imposed uniaxial displacement with a 15% mass-increase cap.
+For each of five seeds we projected 128 smooth random fields onto
+symmetric 5 mm reinforcement blocks. We ranked the resulting layouts
+by predicted first-ply load and evaluated the top eight directly.
+We then evaluated the remainder for a retrospective ranking check.
+The shortlist contained the best linear onset in every pool. It recovered
+five or six of each pool's eight highest-ranked designs.
+
+![Reinforcement maps and progressive predictions](figures/inverse.png)
+
+**Figure 3.** Each panel displays the 90 by 50 mm design region in
+millimetres relative to the hole centre. Colours represent balanced
+ply pairs per face. Split cells contain two pairs. The curves show
+membrane predictions for each selected layout up to the first 10%
+drop. Panel labels identify the seed and simulated peak.
+
+| Seed | Added mass (%) | Onset (kN) | Refined onset (kN) | Progressive peak (kN) |
+|---|---:|---:|---:|---:|
+| 731 | 14.80 | 18.05 | 17.42 | 42.81 |
+| 732 | 14.80 | 16.56 | 16.27 | 40.12 |
+| 733 | 14.81 | 17.11 | 16.51 | 39.05 |
+| 734 | 14.80 | 17.29 | 16.77 | 40.61 |
+| 735 | 14.80 | 16.59 | 16.07 | 38.91 |
+
+The five first-event loads agreed with the independent linear analyses.
+Refinement reduced every selected onset. The highest progressive peak
+was 42.81 kN for seed 731. Progressive analyses were restricted to the
+selected designs, so the best ultimate load in each pool is unknown.
+These calculations use the instantaneous degradation model and have
+not been verified against new shell runs or physical experiments.
