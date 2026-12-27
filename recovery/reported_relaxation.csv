@@ -1,0 +1,13 @@
+layout,method,step_divisor,peak_kN,paper_kN,damaged_elements,tail_difference_pct,fiber_jaccard
+single_thick,backward_euler,1,44.732,49.19,328,,
+single_thick,backward_euler,2,44.719,49.19,220,34.794,0.412
+single_thick,backward_euler,4,44.633,49.19,212,5.186,0.862
+single_thick,exponential,1,44.274,49.19,292,,
+single_thick,exponential,2,44.718,49.19,200,29.674,0.414
+single_thick,exponential,4,44.716,49.19,324,30.470,0.456
+overlap,backward_euler,1,44.305,49.16,340,,
+overlap,backward_euler,2,44.289,49.16,200,42.572,0.436
+overlap,backward_euler,4,44.287,49.16,324,30.802,0.456
+overlap,exponential,1,44.302,49.16,208,,
+overlap,exponential,2,44.288,49.16,216,6.692,0.767
+overlap,exponential,4,44.287,49.16,212,6.257,0.783

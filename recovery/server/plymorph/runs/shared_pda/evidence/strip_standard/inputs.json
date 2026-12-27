@@ -1,0 +1,7 @@
+{
+  "case": "strip_standard",
+  "solver": "S4R lagged",
+  "max_increment_mm": 0.0075,
+  "deck_sha256": "449757ccdaabe8a7ce7bfa7bd56abb848b34a957b28c58e3320db385d3e0a96a",
+  "umat_sha256": "87f8ea5b96ddde4038ed2ad75061ec09f1c2a5eef35260d594b8b4bf55c5fb4b"
+}

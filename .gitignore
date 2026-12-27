@@ -1,0 +1,13 @@
+.env
+.env.*
+*.pdf
+*.odb
+*.stt
+*.sim
+*.lck
+*.exe
+__pycache__/
+.venv/
+recovery/tmp*/
+recovery/early/HANDOFF*
+recovery/server/plymorph/reports/archive.csv

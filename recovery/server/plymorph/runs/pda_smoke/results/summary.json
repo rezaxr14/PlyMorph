@@ -1,0 +1,28 @@
+{
+  "last_displacement_mm": 0.10000000149011612, 
+  "history_points": 2, 
+  "damage_samples": [
+    {
+      "counts": [
+        0, 
+        0, 
+        0, 
+        0
+      ], 
+      "time": 0.0
+    }, 
+    {
+      "counts": [
+        0, 
+        0, 
+        0, 
+        0
+      ], 
+      "time": 1.0
+    }
+  ], 
+  "first_sample_with_damage": null, 
+  "peak_reaction_N": 1868.156494140625, 
+  "last_reaction_N": 1868.156494140625, 
+  "peak_displacement_mm": 0.10000000149011612
+}

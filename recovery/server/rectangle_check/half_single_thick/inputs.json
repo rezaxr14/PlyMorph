@@ -1,0 +1,11 @@
+{
+    "name":  "single_thick",
+    "variant":  "half",
+    "target_mm":  3,
+    "hashes":  {
+                   "model.inp":  "36278fb84865cde8314703bfed1b1a60eec249ffeefb5fac594c751d619c9d28",
+                   "umat.for":  "77b65222f3319cb33a8cbfdc285fd24a8aa8a433da1e48e760204976cda741fb",
+                   "run_reinforced.cmd":  "75ab2eafc9dda1f470ac68f9ff76b4922dec5d7314628ecafc51d1fdf5ad96e8",
+                   "extract_progressive.py":  "067a1ea7de4bbdea0181b55d79e75bbb854368a2ac6ccb55b0583d4171a6ca46"
+               }
+}

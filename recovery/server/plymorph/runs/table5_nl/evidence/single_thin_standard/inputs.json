@@ -1,0 +1,8 @@
+{
+    "case":  "single_thin_standard",
+    "solver":  "S4R relaxed 0.0001D0",
+    "max_increment_mm":  0.00375,
+    "deck_sha256":  "c1df67923bc4c15a45c14f22c0b292711ade81dad279ef4a5e5e1816ed08ff43",
+    "umat_sha256":  "57f4af6f973ca3ef35acdb89573c10fa817151e0fcf676549652f45add60d05d",
+    "nonlinear":  true
+}

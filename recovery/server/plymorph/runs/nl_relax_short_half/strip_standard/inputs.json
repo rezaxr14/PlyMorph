@@ -1,0 +1,8 @@
+{
+    "case":  "strip_standard",
+    "nonlinear":  true,
+    "solver":  "S4R relaxed 0.0005D0",
+    "max_increment_mm":  0.00375,
+    "deck_sha256":  "7eee6762c34a5ee8219eacfc6898b5c37af41a0805141577d7ebadac39229d7c",
+    "umat_sha256":  "9717870a2356c20134c39f49bc6882bd37ee79a2b2d8dc5eba2ca42830b45841"
+}

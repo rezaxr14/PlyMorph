@@ -1,0 +1,171 @@
+{
+  "matches": {
+    "thin": [
+      "plymorph/runs/aligned/full/model.inp"
+    ],
+    "fine_thin": [
+      "plymorph/runs/aligned/fine/model.inp"
+    ],
+    "half_thin": [
+      "plymorph/runs/aligned/half/model.inp"
+    ],
+    "single_thick": [
+      "plymorph/runs/aligned/single_thick/model.inp",
+      "rectangle_check/exp_single_thick/model.inp"
+    ],
+    "fine_single_thick": [
+      "rectangle_check/fine_single_thick/model.inp"
+    ],
+    "half_single_thick": [
+      "rectangle_check/exphalf_single_thick/model.inp",
+      "rectangle_check/half_single_thick/model.inp"
+    ],
+    "quarter_single_thick": [
+      "rectangle_check/expquarter_single_thick/model.inp",
+      "rectangle_check/quarter_single_thick/model.inp"
+    ],
+    "full_single_thick": [
+      "rectangle_check/full_single_thick/model.inp"
+    ],
+    "slide_single_thick": [
+      "rectslide_check/slide_single_thick/model.inp"
+    ],
+    "angle_single_thick": [
+      "rectangle_check/angle_single_thick/model.inp"
+    ],
+    "overlap": [
+      "plymorph/runs/aligned/overlap/model.inp",
+      "rectangle_check/exp_overlap/model.inp"
+    ],
+    "fine_overlap": [
+      "rectangle_check/corrected_overlap/model.inp"
+    ],
+    "half_overlap": [
+      "rectangle_check/exphalf_overlap/model.inp",
+      "rectangle_check/half_overlap/model.inp"
+    ],
+    "quarter_overlap": [
+      "rectangle_check/expquarter_overlap/model.inp",
+      "rectangle_check/quarter_overlap/model.inp"
+    ],
+    "full_overlap": [
+      "rectangle_check/full_overlap/model.inp"
+    ],
+    "slide_overlap": [
+      "rectslide_check/slide_overlap/model.inp"
+    ],
+    "angle_overlap": [
+      "rectangle_check/angle_overlap/model.inp"
+    ]
+  },
+  "verified_runs": [
+    {
+      "job": "single_thick",
+      "peak_N": 44731.518463134766,
+      "drop_mm": 2.3440048694610596,
+      "points": 812,
+      "fiber_elements": 328,
+      "sampled_pairs": 55552,
+      "intended_pairs": 62720
+    },
+    {
+      "job": "half_single_thick",
+      "peak_N": 44718.58215332031,
+      "drop_mm": 2.333909749984741,
+      "points": 1611,
+      "fiber_elements": 220,
+      "sampled_pairs": 55552,
+      "intended_pairs": 62720
+    },
+    {
+      "job": "quarter_single_thick",
+      "peak_N": 44633.294860839844,
+      "drop_mm": 2.3244640827178955,
+      "points": 3209,
+      "fiber_elements": 212,
+      "sampled_pairs": 55552,
+      "intended_pairs": 62720
+    },
+    {
+      "job": "exp_single_thick",
+      "peak_N": 44274.41442871094,
+      "drop_mm": 2.2390048503875732,
+      "points": 812,
+      "fiber_elements": 292,
+      "sampled_pairs": 55552,
+      "intended_pairs": 62720
+    },
+    {
+      "job": "exphalf_single_thick",
+      "peak_N": 44717.958587646484,
+      "drop_mm": 2.328284740447998,
+      "points": 1611,
+      "fiber_elements": 200,
+      "sampled_pairs": 55552,
+      "intended_pairs": 62720
+    },
+    {
+      "job": "expquarter_single_thick",
+      "peak_N": 44716.47026062012,
+      "drop_mm": 2.32633900642395,
+      "points": 3209,
+      "fiber_elements": 324,
+      "sampled_pairs": 55552,
+      "intended_pairs": 62720
+    },
+    {
+      "job": "overlap",
+      "peak_N": 44304.92041015625,
+      "drop_mm": 2.3252546787261963,
+      "points": 812,
+      "fiber_elements": 340,
+      "sampled_pairs": 55552,
+      "intended_pairs": 60672
+    },
+    {
+      "job": "half_overlap",
+      "peak_N": 44288.94738769531,
+      "drop_mm": 2.2589099407196045,
+      "points": 1611,
+      "fiber_elements": 200,
+      "sampled_pairs": 55552,
+      "intended_pairs": 60672
+    },
+    {
+      "job": "quarter_overlap",
+      "peak_N": 44287.26354980469,
+      "drop_mm": 2.307589054107666,
+      "points": 3209,
+      "fiber_elements": 324,
+      "sampled_pairs": 55552,
+      "intended_pairs": 60672
+    },
+    {
+      "job": "exp_overlap",
+      "peak_N": 44302.23449707031,
+      "drop_mm": 2.261504888534546,
+      "points": 812,
+      "fiber_elements": 208,
+      "sampled_pairs": 55552,
+      "intended_pairs": 60672
+    },
+    {
+      "job": "exphalf_overlap",
+      "peak_N": 44288.36682128906,
+      "drop_mm": 2.307659864425659,
+      "points": 1611,
+      "fiber_elements": 216,
+      "sampled_pairs": 55552,
+      "intended_pairs": 60672
+    },
+    {
+      "job": "expquarter_overlap",
+      "peak_N": 44286.97155761719,
+      "drop_mm": 2.3057141304016113,
+      "points": 3209,
+      "fiber_elements": 212,
+      "sampled_pairs": 55552,
+      "intended_pairs": 60672
+    }
+  ]
+}

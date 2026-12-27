@@ -1,0 +1,224 @@
+{
+  "source": "Kaya & Sonmez (2025), Structural and Multidisciplinary Optimization 68:128, DOI 10.1007/s00158-025-04041-8",
+  "method": "Arithmetic recomputation from values rounded as printed in the source tables; no FE/PFA was run by this script.",
+  "table2_paper_page": 9,
+  "table2": {
+    "cases": [
+      {
+        "layup": "OHT1",
+        "material": "AS4/8552",
+        "test_mpa": 328,
+        "pred_mpa": 325,
+        "paper_error_pct": -1,
+        "recomputed_error_pct": -0.9146341463414642,
+        "error_rounds_to_paper_pct": true
+      },
+      {
+        "layup": "OHT1",
+        "material": "IM7/8552",
+        "test_mpa": 407,
+        "pred_mpa": 396,
+        "paper_error_pct": -3,
+        "recomputed_error_pct": -2.7027027027026973,
+        "error_rounds_to_paper_pct": true
+      },
+      {
+        "layup": "OHT2",
+        "material": "AS4/8552",
+        "test_mpa": 270,
+        "pred_mpa": 264,
+        "paper_error_pct": -2,
+        "recomputed_error_pct": -2.2222222222222254,
+        "error_rounds_to_paper_pct": true
+      },
+      {
+        "layup": "OHT2",
+        "material": "IM7/8552",
+        "test_mpa": 301,
+        "pred_mpa": 307,
+        "paper_error_pct": 2,
+        "recomputed_error_pct": 1.9933554817275656,
+        "error_rounds_to_paper_pct": true
+      },
+      {
+        "layup": "OHT3",
+        "material": "AS4/8552",
+        "test_mpa": 473,
+        "pred_mpa": 433,
+        "paper_error_pct": -8,
+        "recomputed_error_pct": -8.456659619450313,
+        "error_rounds_to_paper_pct": true
+      },
+      {
+        "layup": "OHT3",
+        "material": "IM7/8552",
+        "test_mpa": 597,
+        "pred_mpa": 542,
+        "paper_error_pct": -9,
+        "recomputed_error_pct": -9.212730318257956,
+        "error_rounds_to_paper_pct": true
+      }
+    ],
+    "mae_absolute_pct_using_displayed_values": 4.250384081783704,
+    "max_absolute_pct_using_displayed_values": 9.212730318257956
+  },
+  "table4_paper_page": 10,
+  "table4": [
+    {
+      "specimen": "thin",
+      "test_fpf_kn": 10.01,
+      "pred_fpf_kn": 11.33,
+      "paper_fpf_error_pct": 13,
+      "test_ult_kn": 22.79,
+      "pred_ult_kn": 21.44,
+      "paper_ult_error_pct": -6,
+      "recomputed_fpf_error_pct": 13.186813186813184,
+      "recomputed_ult_error_pct": -5.9236507240017495,
+      "fpf_rounds_to_paper_pct": true,
+      "ult_rounds_to_paper_pct": true
+    },
+    {
+      "specimen": "thick",
+      "test_fpf_kn": 23.7,
+      "pred_fpf_kn": 22.65,
+      "paper_fpf_error_pct": -4,
+      "test_ult_kn": 42.78,
+      "pred_ult_kn": 43.02,
+      "paper_ult_error_pct": 1,
+      "recomputed_fpf_error_pct": -4.430379746835444,
+      "recomputed_ult_error_pct": 0.5610098176718203,
+      "fpf_rounds_to_paper_pct": true,
+      "ult_rounds_to_paper_pct": true
+    }
+  ],
+  "table5_paper_pages": [
+    16,
+    17
+  ],
+  "table5": [
+    {
+      "design": "single thin",
+      "w1_mm": 48.0,
+      "l1_mm": 47.94,
+      "added_plies": 4,
+      "mass_pct_paper": 6.8,
+      "fpf_kn": 17.53,
+      "ult_kn": 34.5,
+      "mass_pct_recomputed_from_rounded_dimensions": 6.8380253508771665,
+      "mass_delta_pp_vs_paper": 0.03802535087716663,
+      "fpf_gain_pct": 54.72197705207415,
+      "ult_gain_pct": 60.914179104477604,
+      "ult_gain_ratio": 1.609141791044776,
+      "objective_from_paper_mass": 0.7616323222302142
+    },
+    {
+      "design": "single thick",
+      "w1_mm": 47.99,
+      "l1_mm": 47.8,
+      "added_plies": 8,
+      "mass_pct_paper": 13.6,
+      "fpf_kn": 22.37,
+      "ult_kn": 49.19,
+      "mass_pct_recomputed_from_rounded_dimensions": 13.626507592403955,
+      "mass_delta_pp_vs_paper": 0.026507592403955726,
+      "fpf_gain_pct": 97.44042365401589,
+      "ult_gain_pct": 129.4309701492537,
+      "ult_gain_ratio": 2.294309701492537,
+      "objective_from_paper_mass": 0.6635579001550647
+    },
+    {
+      "design": "double sides",
+      "w1_mm": 13.99,
+      "l1_mm": 83.95,
+      "added_plies": 8,
+      "mass_pct_paper": 16.2,
+      "fpf_kn": 26.16,
+      "ult_kn": 54.45,
+      "mass_pct_recomputed_from_rounded_dimensions": 16.167386768324462,
+      "mass_delta_pp_vs_paper": -0.03261323167553698,
+      "fpf_gain_pct": 130.89143865842897,
+      "ult_gain_pct": 153.96455223880596,
+      "ult_gain_ratio": 2.5396455223880596,
+      "objective_from_paper_mass": 0.6340660765284202
+    },
+    {
+      "design": "two overlapping",
+      "w1_mm": 47.98,
+      "l1_mm": 50.44,
+      "added_plies": 4,
+      "w2_mm": 42.93,
+      "l2_mm": 36.59,
+      "added_plies_2": 4,
+      "mass_pct_paper": 11.6,
+      "fpf_kn": 22.13,
+      "ult_kn": 49.16,
+      "mass_pct_recomputed_from_rounded_dimensions": 11.572223349546494,
+      "mass_delta_pp_vs_paper": -0.027776650453505525,
+      "fpf_gain_pct": 95.32215357458075,
+      "ult_gain_pct": 129.29104477611938,
+      "ult_gain_ratio": 2.292910447761194,
+      "objective_from_paper_mass": 0.6590507933554848
+    }
+  ],
+  "table6_paper_page": 18,
+  "table6": [
+    {
+      "design": "single thick",
+      "kind": "single",
+      "w1_mm": 47.99,
+      "l1_mm": 47.51,
+      "fpf_matrix_kn": 22.07,
+      "fpf_fiber_kn": 48.89,
+      "ult_kn": 48.89,
+      "mass_pct_paper": 13.5,
+      "paper_fpf_gain_pct": 94.6,
+      "paper_ult_gain_pct": 128.0,
+      "mass_pct_recomputed_from_rounded_dimensions": 13.530717594190541,
+      "mass_delta_pp_vs_paper": 0.03071759419054132,
+      "fpf_matrix_gain_pct_from_displayed_load": 94.79258605472198,
+      "ult_gain_pct_from_displayed_load": 128.03171641791042,
+      "fpf_gain_delta_pp_vs_paper": 0.19258605472198553,
+      "ult_gain_delta_pp_vs_paper": 0.031716417910416794
+    },
+    {
+      "design": "double sides",
+      "kind": "double",
+      "w1_mm": 13.96,
+      "l1_mm": 76.25,
+      "fpf_matrix_kn": 24.87,
+      "fpf_fiber_kn": 52.91,
+      "ult_kn": 53.02,
+      "mass_pct_paper": 14.7,
+      "paper_fpf_gain_pct": 119.3,
+      "paper_ult_gain_pct": 147.3,
+      "mass_pct_recomputed_from_rounded_dimensions": 14.653004375662677,
+      "mass_delta_pp_vs_paper": -0.046995624337322184,
+      "fpf_matrix_gain_pct_from_displayed_load": 119.50573698146516,
+      "ult_gain_pct_from_displayed_load": 147.294776119403,
+      "fpf_gain_delta_pp_vs_paper": 0.20573698146516506,
+      "ult_gain_delta_pp_vs_paper": -0.0052238805970148405
+    },
+    {
+      "design": "two overlapping",
+      "kind": "overlap",
+      "w1_mm": 47.87,
+      "l1_mm": 47.96,
+      "w2_mm": 42.72,
+      "l2_mm": 36.16,
+      "fpf_matrix_kn": 21.83,
+      "fpf_fiber_kn": 48.13,
+      "ult_kn": 48.15,
+      "mass_pct_paper": 10.8,
+      "paper_fpf_gain_pct": 92.5,
+      "paper_ult_gain_pct": 124.6,
+      "mass_pct_recomputed_from_rounded_dimensions": 11.054906356910053,
+      "mass_delta_pp_vs_paper": 0.2549063569100518,
+      "fpf_matrix_gain_pct_from_displayed_load": 92.67431597528683,
+      "ult_gain_pct_from_displayed_load": 124.580223880597,
+      "fpf_gain_delta_pp_vs_paper": 0.17431597528683085,
+      "ult_gain_delta_pp_vs_paper": -0.019776119402990844
+    }
+  ],
+  "mass_formula": "100 * added ply-area / (12 * (200*50 - pi*10^2)); centered rectangles subtract one hole area per independently stacked patch; double side strips are tangent to the hole and do not subtract hole area.",
+  "objective_formula": "0.30*(1 + mass_pct/100) + 0.25*(11.33/FPF_kN) + 0.45*(21.44/Ult_kN)"
+}

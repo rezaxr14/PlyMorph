@@ -1,0 +1,10 @@
+PlyMorph server layout
+
+Desktop\plymorph holds project sources, reports and current simulations.
+scripts\mesh holds mesh generators. artifacts\packages holds input bundles.
+artifacts\transfer holds transport fragments. reports\energy holds sweep logs.
+
+D:\plymorph-experiments\archive\runs holds inactive simulation outputs.
+reports\archive.csv maps the original runs-relative file paths to verified files on D.
+Use D:\plymorph-experiments\runs for future large batches.
+Do not move or overwrite live analysis folders.

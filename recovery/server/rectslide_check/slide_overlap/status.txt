@@ -1,0 +1,5 @@
+   1   776   9U    0    12    12  0.955      0.955      1.907e-08 
+   1   776  10U    0    12    12  0.955      0.955      4.768e-09 
+                          
+ THE ANALYSIS HAS NOT BEEN COMPLETED
+exit=1 

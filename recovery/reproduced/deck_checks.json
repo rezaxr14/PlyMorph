@@ -1,0 +1,70 @@
+{
+  "thin": {
+    "sha256": "034210ceb880d6cb090a11acaaaad450c7d28da588eeb2837210431fc39e07a5",
+    "reference_hex_digits": 64
+  },
+  "fine_thin": {
+    "sha256": "1d9166d62751cce6cee4f32553c1bb424f37cbe4c7965000e8ce35b26b605674",
+    "reference_hex_digits": 64
+  },
+  "half_thin": {
+    "sha256": "3ac9d25825422b6deeaea2898590b2f63aba09b7ba4df2199f10be138a558761",
+    "reference_hex_digits": 10
+  },
+  "single_thick": {
+    "sha256": "c6cff869339eca89a3f7681de002fc4a553984d9ffc115de4b9141507b026ecd",
+    "reference_hex_digits": 64
+  },
+  "fine_single_thick": {
+    "sha256": "339b4a26f89f8987115f21867ef6c13fc477395e755dd879b0e8823e29d0037c",
+    "reference_hex_digits": 10
+  },
+  "half_single_thick": {
+    "sha256": "36278fb84865cde8314703bfed1b1a60eec249ffeefb5fac594c751d619c9d28",
+    "reference_hex_digits": 10
+  },
+  "quarter_single_thick": {
+    "sha256": "ad0e2882a2da3fc677f8833aca0584cc755eded76fcd3a07d73ca7a47e4afab3",
+    "reference_hex_digits": 64
+  },
+  "full_single_thick": {
+    "sha256": "89128e6cf062e2ad70135862223ec2554fb8752232317df20aafd3663763c990",
+    "reference_hex_digits": 10
+  },
+  "slide_single_thick": {
+    "sha256": "1dffbe6e2b9a375ce0ece11f62a1f02e1e58571acc674a7884bcd6ea66d35b67",
+    "reference_hex_digits": 64
+  },
+  "angle_single_thick": {
+    "sha256": "1e71e2ef564f3850d998d556a73c2ffbbbae487baa448ce7733e3fc57add08b3",
+    "reference_hex_digits": 10
+  },
+  "overlap": {
+    "sha256": "5c0fdc5ff8c484fd7462a34187a12a83d57b2f8b7f12a4d5fa4ec3353ab20af2",
+    "reference_hex_digits": 64
+  },
+  "fine_overlap": {
+    "sha256": "a712414c9664181e01c323691da8a11db7f470f3970a2032b6e613e8627d61da",
+    "reference_hex_digits": 10
+  },
+  "half_overlap": {
+    "sha256": "aa7d250e5c287c5b10fca9223bc088cac345bc7545a8b35f98a84b682ce634cb",
+    "reference_hex_digits": 10
+  },
+  "quarter_overlap": {
+    "sha256": "7610403607c2e0357915abcfd4e606753f6244421ae55f0c814d0df50159aa60",
+    "reference_hex_digits": 64
+  },
+  "full_overlap": {
+    "sha256": "67dc0f1e52730ae7e947afe81a911de53a5595c8c5a97130b2f416468c9a6823",
+    "reference_hex_digits": 10
+  },
+  "slide_overlap": {
+    "sha256": "eec17739d1d5ba1d08eed5d63377354f476f4bb147f22195ca2377ff4c7d2536",
+    "reference_hex_digits": 64
+  },
+  "angle_overlap": {
+    "sha256": "83636989118366d6a82e20c1c8ab37bf4800b75627e6de1d73a95c80a0ee2939",
+    "reference_hex_digits": 10
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "case": "freeform_half",
+  "solver": "S4R lagged",
+  "max_increment_mm": 0.00375,
+  "deck_sha256": "3cf69f443517efb2b81793b57e4d15ec6071335f439641d09632fca245280096",
+  "umat_sha256": "87f8ea5b96ddde4038ed2ad75061ec09f1c2a5eef35260d594b8b4bf55c5fb4b"
+}

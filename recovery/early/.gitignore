@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+/tools/
+/runs/
+/artifacts/
+__pycache__/

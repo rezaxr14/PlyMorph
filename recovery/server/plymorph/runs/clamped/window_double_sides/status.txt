@@ -1,0 +1,5 @@
+   1   690   1     0     1     1  0.849      0.849      0.001250  
+   1   691   1     0     2     2  0.850      0.850      0.001165  
+                          
+ THE ANALYSIS HAS COMPLETED SUCCESSFULLY
+exit=0 

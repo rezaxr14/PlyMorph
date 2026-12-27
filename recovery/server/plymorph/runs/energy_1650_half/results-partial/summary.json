@@ -1,0 +1,46 @@
+{
+  "last_displacement_mm": 0.6002547740936279, 
+  "history_points": 172, 
+  "damage_samples": [
+    {
+      "counts": [
+        0, 
+        0, 
+        0, 
+        0
+      ], 
+      "time": 0.0
+    }, 
+    {
+      "counts": [
+        0, 
+        0, 
+        0, 
+        0
+      ], 
+      "time": 0.04883492738008499
+    }, 
+    {
+      "counts": [
+        0, 
+        0, 
+        0, 
+        0
+      ], 
+      "time": 0.11133492738008499
+    }, 
+    {
+      "counts": [
+        0, 
+        0, 
+        0, 
+        0
+      ], 
+      "time": 0.1738349199295044
+    }
+  ], 
+  "first_sample_with_damage": null, 
+  "peak_reaction_N": 11212.519287109375, 
+  "last_reaction_N": 11212.519287109375, 
+  "peak_displacement_mm": 0.6002547740936279
+}

@@ -1,0 +1,35 @@
+*Heading
+Single element fiber_compression
+*Node
+1, 0., 0.
+2, 1., 0.
+3, 1., 1.
+4, 0., 1.
+*Element, type=CPS4, elset=E
+1, 1, 2, 3, 4
+*Material, name=PUCK
+*Depvar
+7
+*User Material, constants=9
+130000., 9000., 0.34, 4250., 2330., -1500., 47., -235.
+79.
+*Solid Section, elset=E, material=PUCK
+1.
+*Step, name=LOAD, inc=1000
+*Static
+0.005, 1., 1.e-9, 0.01
+*Boundary
+1, 1, 1, 0
+1, 2, 2, 0
+2, 1, 1, -0.0138461538462
+2, 2, 2, 0
+3, 1, 1, -0.0138461538462
+3, 2, 2, 0.00470769230769
+4, 1, 1, 0
+4, 2, 2, 0.00470769230769
+*Output, field, frequency=1
+*Element Output
+S, SDV
+*Node Output
+U, RF
+*End Step

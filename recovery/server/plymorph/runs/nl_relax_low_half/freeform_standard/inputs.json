@@ -1,0 +1,8 @@
+{
+    "case":  "freeform_standard",
+    "nonlinear":  true,
+    "solver":  "S4R relaxed 0.0001D0",
+    "max_increment_mm":  0.00375,
+    "deck_sha256":  "7aa87eb5ebf8862c531e68bec7399e0da3ad55a045ae41561b56a53810b9d854",
+    "umat_sha256":  "57f4af6f973ca3ef35acdb89573c10fa817151e0fcf676549652f45add60d05d"
+}

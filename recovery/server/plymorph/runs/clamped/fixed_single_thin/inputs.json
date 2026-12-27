@@ -1,0 +1,11 @@
+{
+  "name": "single_thin",
+  "variant": "fixed",
+  "target_mm": 3.0,
+  "hashes": {
+    "model.inp": "3fb2e0f71af0f248ddfc0363e1e2dd249b182babfa3118f36f288adcfeee4001",
+    "umat.for": "3b4d7fc533720a4d7a0c1bbeb799dbdcbcc44c796f9f87bb90ea51e6dbc62968",
+    "run_reinforced.cmd": "75ab2eafc9dda1f470ac68f9ff76b4922dec5d7314628ecafc51d1fdf5ad96e8",
+    "extract_progressive.py": "067a1ea7de4bbdea0181b55d79e75bbb854368a2ac6ccb55b0583d4171a6ca46"
+  }
+}

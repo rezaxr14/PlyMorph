@@ -1,0 +1,8 @@
+{
+    "case":  "double_sides_standard",
+    "solver":  "S4R relaxed 0.005D0",
+    "max_increment_mm":  0.00375,
+    "deck_sha256":  "11e133f4a1ef8ca8a751474ae51800d3b1bede05c05d27630b034542b8c27404",
+    "umat_sha256":  "2639e777e3077104ccf8f52abf7b1330779a6e8b5c4a71cbcc7ca65194aa7305",
+    "nonlinear":  true
+}
