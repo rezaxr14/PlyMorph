@@ -66,3 +66,20 @@ changes it by 0.46% at the median and up to 48.45%. Rebuilding the fine
 mesh changes it by a further 0.06% at the median. These absolute changes
 are not additive. The first comparison combines improved displacement
 resolution with movement of stress sampling points toward boundaries.
+
+## Instantaneous damage reference
+
+Run python mechanics/progressive_pilot.py and the unittest command above.
+The full-plane coupon solver assumes uniaxial prescribed displacement.
+Repeated plies of the same angle share damage within each element. It
+reassembles and factorizes the matrix after each damage update, iterates
+the active stress signs, and records equilibrium before and after changes
+at fixed displacement. The fixed-increment check reuses each unit solution
+until the next state change. The first 10% load drop ends the default run.
+The solver returns no ultimate load if it reaches the displacement limit
+without a drop. This is an instantaneous, mesh-dependent model without
+viscous relaxation or fracture energy regularization.
+
+The 256-element pilot tests the algorithm only. The 8,000-step reference
+and event-driven peak differed by 0.016%. Both exceed the thin open-hole
+paper peak of 21.44 kN. Do not use this coarse pilot for calibration.
