@@ -6,7 +6,11 @@
     "umat": "B146C098A61BC83067B419CA3C346AEF1DC2299F70F104D2FEF94687791961CD",
     "failure": " Inadmissible fracture energy: element 133 point 3 mode 3 length 0.486967383305869 ratio 0.960690153885337 ",
     "state": "aborted",
-    "last": "   1    92   1     0     3     3  0.198      0.198      0.002500  "
+    "last": "   1    92   1     0     3     3  0.198      0.198      0.002500  ",
+    "centroid_mm": [
+      0.2995,
+      10.3889
+    ]
   },
   {
     "case": "1650",
@@ -22,7 +26,15 @@
       "  0.750000000000000       0.787998871182588        1.43096725952038     "
     ],
     "extraction": 0,
-    "solver": 1
+    "solver": 1,
+    "curve_sha256": "ee44c8bcb3e2721c74f2022295470cbeda3a7856d8c511d7bbccb97640905502",
+    "centroid_mm": [
+      8.1936,
+      15.3515
+    ],
+    "last_mm": 1.2240482568740845,
+    "max_recorded_N": 22739.126953125,
+    "major_drop": false
   },
   {
     "case": "1650_half",
@@ -31,7 +43,11 @@
     "umat": "B146C098A61BC83067B419CA3C346AEF1DC2299F70F104D2FEF94687791961CD",
     "failure": " Inadmissible fracture energy: element 133 point 1 mode 3 length 0.487346118709015 ratio 0.971764960684778 ",
     "state": "aborted",
-    "last": "   1   171   1     0     1     1  0.200      0.200      0.001250  "
+    "last": "   1   171   1     0     1     1  0.200      0.200      0.001250  ",
+    "centroid_mm": [
+      0.2995,
+      10.3889
+    ]
   },
   {
     "case": "3300",
@@ -40,20 +56,35 @@
     "umat": "B146C098A61BC83067B419CA3C346AEF1DC2299F70F104D2FEF94687791961CD",
     "failure": " Inadmissible fracture energy: element 460 point 4 mode 3 length 0.405678351910076 ratio 0.999847197590762 ",
     "state": "aborted",
-    "last": "   1   123   1     0     1     1  0.276      0.276      0.002500  "
+    "last": "   1   123   1     0     1     1  0.276      0.276      0.002500  ",
+    "centroid_mm": [
+      2.1536,
+      10.5282
+    ]
   },
   {
     "case": "3300",
     "law": "mixed",
     "deck": "8948751FFCA3F869525F40EAEE208AA76467AC536025FEA709DBB9DA787DC63F",
     "umat": "BDE8196217A50BAA716F05D170F03AFB4047CD95D44C0D946A2B775F8250222F",
-    "state": "incomplete",
-    "last": "   1   141   1     0     1     1  0.321      0.321      0.002500  ",
+    "failure": " Inadmissible fracture energy: element 3237 point 2 mode 3 length 5.19146448233733 ratio 0.387201470470371 ",
+    "state": "aborted",
+    "last": "   1   182   1     0     2     2  0.423      0.423      0.002500  ",
     "shear": [
       "  0.250000000000000       0.787996615171687        4.29290177856113     ",
       "  0.500000000000000       0.787998306751178        2.14645088928056     ",
       "  0.750000000000000       0.787998871182588        1.43096725952038     "
-    ]
+    ],
+    "extraction": 0,
+    "solver": 1,
+    "curve_sha256": "8609cce97b569927869e3e481832accec0086a2f85ac5c2b60c92646123578e9",
+    "centroid_mm": [
+      -97.6178,
+      21.6164
+    ],
+    "last_mm": 1.2699857950210571,
+    "max_recorded_N": 23577.03955078125,
+    "major_drop": false
   },
   {
     "case": "4000",
@@ -62,7 +93,11 @@
     "umat": "B146C098A61BC83067B419CA3C346AEF1DC2299F70F104D2FEF94687791961CD",
     "failure": " Inadmissible fracture energy: element 917 point 4 mode 3 length 0.445501830882668 ratio 0.998010641893447 ",
     "state": "aborted",
-    "last": "   1   151   1     0    10    10  0.341      0.341      0.002500  "
+    "last": "   1   151   1     0    10    10  0.341      0.341      0.002500  ",
+    "centroid_mm": [
+      3.2539,
+      11.1407
+    ]
   },
   {
     "case": "4000",
@@ -78,7 +113,15 @@
       "  0.750000000000000       0.787998871182588        1.43096725952038     "
     ],
     "extraction": 0,
-    "solver": 1
+    "solver": 1,
+    "curve_sha256": "2a6686fccff6b920f86c88af8f8b55b03aab700229165d2ed1c7597485e34a97",
+    "centroid_mm": [
+      -98.2089,
+      21.4011
+    ],
+    "last_mm": 1.2474857568740845,
+    "max_recorded_N": 23190.602294921875,
+    "major_drop": false
   },
   {
     "case": "6600",
@@ -87,6 +130,36 @@
     "umat": "B146C098A61BC83067B419CA3C346AEF1DC2299F70F104D2FEF94687791961CD",
     "failure": " Inadmissible fracture energy: element 2987 point 1 mode 3 length 0.491315100244564 ratio 0.997320015770968 ",
     "state": "aborted",
-    "last": "   1   164   1     0     2     2  0.378      0.378      0.002500  "
+    "last": "   1   164   1     0     2     2  0.378      0.378      0.002500  ",
+    "centroid_mm": [
+      5.4331,
+      13.8084
+    ]
+  },
+  {
+    "case": "6600",
+    "law": "mixed",
+    "deck": "C66B6470C988A8C8FC100560177E0DD421405EC16CB3D92D1D88E713EEB8402C",
+    "umat": "BDE8196217A50BAA716F05D170F03AFB4047CD95D44C0D946A2B775F8250222F",
+    "state": "incomplete",
+    "last": "   1     7   1     0     1     1  0.000218   0.000218   7.594e-05 ",
+    "shear": [
+      "  0.250000000000000       0.787996615171687        4.29290177856113     ",
+      "  0.500000000000000       0.787998306751178        2.14645088928056     ",
+      "  0.750000000000000       0.787998871182588        1.43096725952038     "
+    ]
+  },
+  {
+    "case": "bounded",
+    "law": "mixed",
+    "deck": "CDE2F7D78EB8776338964C37757BD3A304379839745B13558A74C80DD579EC6D",
+    "umat": "BDE8196217A50BAA716F05D170F03AFB4047CD95D44C0D946A2B775F8250222F",
+    "state": "incomplete",
+    "last": "   1    32   1     0     1     1  0.0483     0.0483     0.002500  ",
+    "shear": [
+      "  0.250000000000000       0.787996615171687        4.29290177856113     ",
+      "  0.500000000000000       0.787998306751178        2.14645088928056     ",
+      "  0.750000000000000       0.787998871182588        1.43096725952038     "
+    ]
   }
 ]

@@ -257,3 +257,21 @@ from cffe60f. The later optional pivot code is absent. The integrated
 solver overrides the equilibrium routine. The other source files match
 d47481b. Archive membership follows completion order, so early groups
 are not representative samples.
+
+## Matched shell verification
+
+Run python mechanics/inverse_shell.py to compare the five checked-in
+S4R decks against the mirrored Q4 meshes and per-element ply populations.
+The count maps do not encode through-thickness order. For this comparison
+the extra balanced pairs are placed in ascending absolute angle after
+the base half-stack and mirrored. This follows the recovered aligned
+input convention. The shell runs constrain out-of-plane motion and use
+the archived relaxed UMAT, clamped grips and all-section output. They
+are an independent solver check with a different damage law.
+
+The launcher run_inverse_shell.ps1 operates in a dedicated server folder
+and takes the Git revision and SHA-256 digest of the deck manifest.
+It verifies all inputs before launching the five cases sequentially.
+A runner exit file records process termination, not solver success.
+Check the solver exit, final status, reaction history and section counts
+before accepting a peak.

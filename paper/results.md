@@ -123,3 +123,25 @@ was 42.81 kN for seed 731. Progressive analyses were restricted to the
 selected designs, so the best ultimate load in each pool is unknown.
 These calculations use the instantaneous degradation model and have
 not been verified against new shell runs or physical experiments.
+
+## Energy-law diagnostics on the unreinforced thin plate
+
+All five archived energy runs crossed the admissibility limit for
+matrix tension. The original interaction assigned the opening energy
+to the entire matrix driving term, including shear. The revised model
+weights the normal and shear energy densities separately using 0.277
+and 0.788 N/mm. These are [IM7/8552 proxy data, slide 10](https://ntrs.nasa.gov/api/citations/20200003456/downloads/20200003456.pdf#page=10).
+The material in the benchmark is different. For this sensitivity study
+we retained the original strengths, elastic constants and clamped ends.
+
+| Elements | Last displacement (mm) | Guard element centroid (mm) | Characteristic length (mm) |
+|---|---:|---:|---:|
+| 1,650 | 1.224 | (8.19, 15.35) | 1.17 |
+| 3,300 | 1.270 | (−97.62, 21.62) | 5.19 |
+| 4,000 | 1.247 | (−98.21, 21.40) | 4.78 |
+
+None of these three analyses reached a 10% reaction drop. The last
+recorded force therefore does not establish ultimate load. The revised
+3,300- and 4,000-element runs failed close to a grip. The 1,650-element
+run stopped in the interior, indicating that a change restricted to
+the grip alone would leave other potential problem regions.
