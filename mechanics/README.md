@@ -28,3 +28,24 @@ each grip as a post hoc diagnostic. The paper's treatment of grips is
 unconfirmed. Retain whole-plate results and do not mask damage in the
 constitutive update. Linear fiber onset is not an ultimate-load label.
 The original material and mesh definitions are in recovery/server.
+
+## Reproducing linear screening data
+
+Run the following from the repository root with NumPy and SciPy.
+The server used Python 3.10.11, NumPy 2.2.6 and SciPy 1.15.3.
+The pilot is an independent local run of the first 256 rows.
+
+    python -m unittest discover -s mechanics
+    python mechanics/batch.py recovery/reproduced/candidates_v1.npz .venv/pilot --limit 256
+    python mechanics/batch.py recovery/reproduced/candidates_v1.npz .venv/linear_v1
+    python mechanics/batch.py recovery/reproduced/candidates_v1.npz .venv/refine_v1 --limit 1024 --refine 2
+    python mechanics/package_labels.py
+
+The collector can retrieve the two completed batches from the project
+server. See label_audit.json and the public dataset card for limitations.
+The reported change is 100 times the absolute value of coarse divided
+by fine minus one. The mesh doubles the boundary and wing subdivision
+counts and approximately doubles the radial count. The patch is
+reassigned by element centroid, so this measures both discretization
+and patch representation sensitivity. Quarter symmetry requires balanced
+plies and both reflection symmetries. The hole boundary is polygonal.

@@ -1,0 +1,38 @@
+{
+  "archive_sha256": {
+    "linear_v1.zip": "dea0ddc1f3e8584d519d2a32e9644c1561269bd6f58844fb984301e82723cfd6",
+    "refine_v1.zip": "64de8620c5a110805e76498399174b7da0d32f36ac591437533f7cd494b7c72e"
+  },
+  "pilot_max_relative_difference": 1.1024514634527804e-13,
+  "exclude_over_budget": [
+    2817
+  ],
+  "coarse_count": 16384,
+  "fine_count": 1024,
+  "sensitivity_pct": {
+    "stiffness_N_mm": {
+      "median": 0.05666372666263131,
+      "p95": 0.24834330943225066,
+      "maximum": 0.9785907534544114,
+      "above_5": 0
+    },
+    "linear_fpf_N": {
+      "median": 7.487583096547645,
+      "p95": 18.18432058012998,
+      "maximum": 65.72146986636788,
+      "above_5": 722
+    },
+    "linear_fiber_N": {
+      "median": 7.51311422831723,
+      "p95": 17.039892323145928,
+      "maximum": 39.288864075389164,
+      "above_5": 714
+    },
+    "gauge_fpf_N": {
+      "median": 7.4001728819126145,
+      "p95": 17.91794254319504,
+      "maximum": 65.72146986636788,
+      "above_5": 717
+    }
+  }
+}
