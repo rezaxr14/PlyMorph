@@ -48,3 +48,16 @@ trained on 5,266 rows and selected its epoch on 623 validation rows.
 The validation set was used for model selection. No final test or
 out-of-distribution scores are reported. The ensemble predicts only
 mesh-specific linear solver outputs. It cannot predict ultimate strength.
+
+## Experimental progressive histories
+
+The experimental directory contains groups of 32 full-plane simulations
+in completion order. Each ZIP contains an event manifest and per-design
+JSON histories. Join by index and candidate hash. The manifest lists
+the planned population, not the membership of an individual ZIP. The
+companion JSON records membership, status and checksums. Each history
+row gives displacement in mm, reaction in N and the number of irreversible
+orientation-mode flags. Only drop status indicates detection of a first
+10% drop. These uniaxial training runs use instantaneous degradation and
+are sensitive to mesh and boundary conditions. They are unsuitable as
+validated physical strength data. Completion order may bias early samples.

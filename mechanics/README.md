@@ -229,3 +229,31 @@ a fresh D-drive study folder. The launcher uses the historical desktop
 project's run and extraction commands and the energy_unit compiler stub.
 It refuses to reuse an existing case directory. Its case names designate
 the archived input decks, including the half-increment control.
+
+## Inverse screening and incremental archives
+
+inverse_screen.py generates five independent pools of 128 smooth random
+score fields for the 10 mm circular opening, 12-ply baseline, zero
+transverse load and a 15% mass cap. Projection occupies complete mirrored
+5 mm blocks outside the cutout, restricts a second pair to blocks with
+a surrounding first layer, and uses a conservative rectangular cutout
+for budgeting. These constraints define a restricted search space and
+do not certify manufacturing feasibility.
+
+The transformer ranks the candidates by linear first-ply onset. The best
+of its top eight after direct evaluation was the best of the full pool
+in all five seeds. Top-eight recall ranged from 5/8 to 6/8. This is a
+finite-pool screening check. It does not establish global optimality or
+ultimate strength. Run check_inverse.py to regenerate the 640 maps,
+verify the recorded rankings and recompute the selected loads at two
+resolutions. The original run embedded the identical pool function
+before it was moved to screen_pool.py. inverse_verify.py runs the five
+selected candidates to a first major drop on the screening mesh.
+
+snapshot.py 0 retrieves the first group of 32 completed experimental
+histories and checks them against the labels, solver revisions and
+candidate hashes. The original progressive.py in this server run is
+from cffe60f. The later optional pivot code is absent. The integrated
+solver overrides the equilibrium routine. The other source files match
+d47481b. Archive membership follows completion order, so early groups
+are not representative samples.
