@@ -1,7 +1,7 @@
 """Plane stress Q4 membrane model. Units mm, MPa and N."""
 import numpy as np
 from scipy.sparse import coo_matrix
-from scipy.sparse.linalg import spsolve
+from scipy.sparse.linalg import splu
 
 E1,E2,NU,G=130000.,9000.,.34,4250.
 DEN=1-NU**2*E2/E1
@@ -35,7 +35,7 @@ def gradients(vertices,r,s):
     B[:,1,1::2]=B[:,2,::2]=dy
     return B,det
 
-def solve(nodes,conn,angles,plies,load=0):
+def solve(nodes,conn,angles,plies,load=0,*,quarter=False):
     """Unit axial displacement, optional transverse traction relative to initial axial resultant."""
     if plies.shape!=(len(conn),len(angles)) or np.any(plies<0):
         raise ValueError('Invalid ply counts')
@@ -53,23 +53,29 @@ def solve(nodes,conn,angles,plies,load=0):
                  shape=(nodes.size,nodes.size)).tocsc()
     x,y=nodes.T
     right=np.flatnonzero(np.isclose(x,100))*2
-    free=np.flatnonzero(~np.isclose(abs(x),100).repeat(2))
+    fixed=np.isclose(abs(x),100).repeat(2)
+    if quarter:
+        if x.min()<-1e-8 or y.min()<-1e-8 or np.max(abs(A[:,:2,2]))>1e-7:
+            raise ValueError('Quarter symmetry requires balanced first-quadrant material')
+        fixed[::2]|=np.isclose(x,0)
+        fixed[1::2]|=np.isclose(y,0)
+    free=np.flatnonzero(~fixed)
     u=np.zeros(nodes.size)
-    u[right]=1
-    sub=K[free][:,free]
-    u[free]=spsolve(sub,(-K@u)[free])
+    u[right]=.5 if quarter else 1
+    lu=splu(K[free][:,free])
+    u[free]=lu.solve((-K@u)[free])
     force=np.zeros_like(u)
     if load:
-        traction=load*(K@u)[right].sum()/50
-        for sign in [-1,1]:
+        traction=load*(K@u)[right].sum()/(25 if quarter else 50)
+        for sign in ([1] if quarter else [-1,1]):
             ids=np.flatnonzero(np.isclose(y,sign*25))
             ids=ids[np.argsort(x[ids])]
             edge=sign*traction*np.diff(x[ids])/2
             force[2*ids[:-1]+1]+=edge
             force[2*ids[1:]+1]+=edge
-        u[free]+=spsolve(sub,force[free])
+        u[free]+=lu.solve(force[free])
     reaction=K@u-force
-    axial=reaction[right].sum()
+    axial=reaction[right].sum()*(2 if quarter else 1)
     if not np.isfinite(axial) or axial<=0 or np.max(abs(reaction[free]))>1e-7*axial:
         raise ArithmeticError('Equilibrium check failed')
     strain=np.einsum('eij,ej->ei',gradients(vertices,0,0)[0],u[dofs])
