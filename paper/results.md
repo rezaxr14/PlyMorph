@@ -1,0 +1,69 @@
+# Grip sensitivity in reinforced open-hole laminates
+
+Working results section for PlyMorph
+
+## Comparison with the reinforced plate benchmarks
+
+We evaluated four reinforcement layouts with prescribed axial displacement
+and restrained transverse motion at both ends. The reference values are
+the numerical predictions in Table 5 of the base paper. We compared
+these predictions with two independent calculations on aligned meshes.
+The first uses archived Abaqus S4R shell analyses with a relaxed damage
+update. The second uses a bilinear membrane formulation with four-point
+quadrature and instantaneous changes in stiffness. We recorded the
+maximum reaction preceding the first 10% drop from the running maximum.
+
+![Aligned reaction histories](figures/aligned.png)
+
+**Figure 1.** Reactions under prescribed displacement. Dashed lines mark
+the published peaks. The membrane histories end on detecting a 10% load
+drop. The vertical segments represent damage redistribution at fixed
+displacement. The archived shell histories continue to 3 mm.
+
+| Layout | Published peak (kN) | Shell (kN) | Membrane (kN) | Membrane error |
+|---|---:|---:|---:|---:|
+| Single thin | 34.50 | 35.15 | 35.30 | +2.31% |
+| Single thick | 49.19 | 44.73 | 41.79 | −15.05% |
+| Double strips | 54.45 | 51.85 | 53.61 | −1.55% |
+| Overlap | 49.16 | 44.30 | 41.75 | −15.07% |
+
+The double-strip calculation initially failed to settle on a consistent
+tension or compression branch when the centroid sign was imposed across
+the entire element. Resolving the active branch separately at each
+quadrature point restored equilibrium within four iterations. This
+change shifted the other three peak loads by less than 2 N each.
+
+## Influence of grip discretization
+
+The earliest recorded fiber damage in the thick and overlapping shell
+models affected four elements at the grip corners. We therefore varied
+the terminal element widths and heights independently, retaining all
+4,032 elements, the reinforcement boundaries and the central 150 mm
+of the mesh. We solved eight additional membrane models under the
+original clamped conditions.
+
+![Grip sensitivity](figures/grips.png)
+
+**Figure 2.** Axial and transverse spacing factors multiply the original
+end-column width and corner element height. The unmodified mesh is
+shown in the first row. The two panels have different horizontal scales.
+
+Halving the axial spacing alone reduced the single thick peak from
+41.79 to 38.70 kN. Halving the transverse spacing alone increased it to
+43.45 kN. The overlapping layout followed the same pattern. Across all
+five meshes per layout the central linear onset changed by less than
+0.3 N. This contrast places the sensitivity near the loaded boundaries
+and shows why a fixed element count cannot establish mesh independence.
+
+Allowing contraction at both ends while suppressing rigid translation
+raised the membrane peaks to 50.49 and 50.31 kN. The corresponding
+shell peaks were 50.19 and 50.04 kN. The second shell calculation
+terminated at 2.865 mm after a major drop. This diagnostic changes
+the prescribed end conditions and is excluded from the main comparison.
+The clamped discrepancy remains unresolved.
+
+## Reproduction
+
+Run mechanics/plot_results.py from the project root. The plotted
+histories and numerical checks are described in the
+[mechanics notes](../mechanics/README.md).
