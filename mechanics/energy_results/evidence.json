@@ -1,0 +1,73 @@
+[
+  {
+    "case": "1650",
+    "law": "archived",
+    "deck": "94044E68EAD97209A33E401F33A8103914202D8406AFFA250CBE5BD911F720C8",
+    "umat": "B146C098A61BC83067B419CA3C346AEF1DC2299F70F104D2FEF94687791961CD",
+    "failure": " Inadmissible fracture energy: element 133 point 3 mode 3 length 0.486967383305869 ratio 0.960690153885337 ",
+    "state": "aborted",
+    "last": "   1    92   1     0     3     3  0.198      0.198      0.002500  "
+  },
+  {
+    "case": "1650",
+    "law": "mixed",
+    "deck": "7A50FB499B2AEDD9425F9AF5E59939542BC959F6AC59A8F9201AE9648E8FF8D2",
+    "umat": "BDE8196217A50BAA716F05D170F03AFB4047CD95D44C0D946A2B775F8250222F",
+    "state": "incomplete",
+    "last": "   1    26   1     0     1     1  0.0333     0.0333     0.002500  ",
+    "shear": [
+      "  0.250000000000000       0.787996615171687        4.29290177856113     ",
+      "  0.500000000000000       0.787998306751178        2.14645088928056     ",
+      "  0.750000000000000       0.787998871182588        1.43096725952038     "
+    ]
+  },
+  {
+    "case": "1650_half",
+    "law": "archived",
+    "deck": "8B710B75C6B2B4CD2ABAC2A505CFBD29C2186400A1F754A570BE95026BD779E3",
+    "umat": "B146C098A61BC83067B419CA3C346AEF1DC2299F70F104D2FEF94687791961CD",
+    "failure": " Inadmissible fracture energy: element 133 point 1 mode 3 length 0.487346118709015 ratio 0.971764960684778 ",
+    "state": "aborted",
+    "last": "   1   171   1     0     1     1  0.200      0.200      0.001250  "
+  },
+  {
+    "case": "3300",
+    "law": "archived",
+    "deck": "D7554E9EBBA2AB7182E98F67F562A5572768AC358730B45B0FD12122ACA453D7",
+    "umat": "B146C098A61BC83067B419CA3C346AEF1DC2299F70F104D2FEF94687791961CD",
+    "failure": " Inadmissible fracture energy: element 460 point 4 mode 3 length 0.405678351910076 ratio 0.999847197590762 ",
+    "state": "aborted",
+    "last": "   1   123   1     0     1     1  0.276      0.276      0.002500  "
+  },
+  {
+    "case": "4000",
+    "law": "archived",
+    "deck": "989C3DD146E857E1EF5B374FBA411390581FF7F263F139FCAB99CC8941720E8F",
+    "umat": "B146C098A61BC83067B419CA3C346AEF1DC2299F70F104D2FEF94687791961CD",
+    "failure": " Inadmissible fracture energy: element 917 point 4 mode 3 length 0.445501830882668 ratio 0.998010641893447 ",
+    "state": "aborted",
+    "last": "   1   151   1     0    10    10  0.341      0.341      0.002500  "
+  },
+  {
+    "case": "4000",
+    "law": "mixed",
+    "deck": "59F213F0BA47E4B8B49C8DC0C98F2B5F9521CDD4F46E7EE8181273CFEF40C915",
+    "umat": "BDE8196217A50BAA716F05D170F03AFB4047CD95D44C0D946A2B775F8250222F",
+    "state": "incomplete",
+    "last": "   1    39   1     0     1     1  0.0658     0.0658     0.002500  ",
+    "shear": [
+      "  0.250000000000000       0.787996615171687        4.29290177856113     ",
+      "  0.500000000000000       0.787998306751178        2.14645088928056     ",
+      "  0.750000000000000       0.787998871182588        1.43096725952038     "
+    ]
+  },
+  {
+    "case": "6600",
+    "law": "archived",
+    "deck": "08876D7A0A949F0F8E575FEE2C38C22E4821129FA7C37FD3722ACFE7481883C3",
+    "umat": "B146C098A61BC83067B419CA3C346AEF1DC2299F70F104D2FEF94687791961CD",
+    "failure": " Inadmissible fracture energy: element 2987 point 1 mode 3 length 0.491315100244564 ratio 0.997320015770968 ",
+    "state": "aborted",
+    "last": "   1   164   1     0     2     2  0.378      0.378      0.002500  "
+  }
+]

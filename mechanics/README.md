@@ -193,3 +193,39 @@ runs to feasible uniaxial training rows only and checks existing files
 before resuming. Results are experimental, mesh-dependent simulations.
 Only completed first-drop runs with verified histories can be considered
 for further research. No nonlinear values enter screening pretraining.
+
+## Fracture-energy sensitivity
+
+The archived Abaqus thin open-hole runs all stopped at the matrix
+tension admissibility guard. This includes both 1,650-element increments.
+See energy_results/evidence.json for the original message excerpts and
+a dated-by-commit snapshot of the new study. Use check_energy.py --fetch
+to update the snapshot. An incomplete run has no accepted peak.
+
+The previous law used 0.277 N/mm for both opening and shear when the
+matrix transverse stress was nonnegative. mixed.for replaces the matrix
+energy ratio by
+
+    R = FI² / (CELENT × (Wnormal / Gnormal + Wshear / Gshear))
+
+where Wnormal = σ22²/(2 Q22) and Wshear = τ12²/(2 G12). The ratio is
+frozen at initiation. This linear interaction is a modeling assumption.
+The guard R > 1 remains active. No length clipping or energy inflation
+is used. Fiber evolution and the inherited, unverified compressive input
+of 0.5 N/mm are unchanged. The residual stiffness and simultaneous mode
+coupling preclude inferring general mixed-mode dissipation from a pure
+shear test.
+
+The IM7/8552 ply toughnesses 81.5, 106.3, 0.277 and 0.788 N/mm are from
+[NASA, Material Properties – IM7-8552, slide 10](https://ntrs.nasa.gov/api/citations/20200003456/downloads/20200003456.pdf#page=10).
+These are proxy parameters. The original benchmark strengths and
+elastic moduli are retained, so the study cannot calibrate the actual
+material. The driver integrates monotone shear work and subtracts final
+stored energy at lengths 0.25, 0.50 and 0.75 mm. All three tests recover
+0.788 N/mm to within 0.001% before launching each solver job.
+
+On the Windows server, place run_mixed.ps1, mixed.for and shear.for in
+a fresh D-drive study folder. The launcher uses the historical desktop
+project's run and extraction commands and the energy_unit compiler stub.
+It refuses to reuse an existing case directory. Its case names designate
+the archived input decks, including the half-increment control.
