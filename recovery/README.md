@@ -85,3 +85,16 @@ Switching to exponential relaxation lowers the overlap tail change from
 Neither update consistently stabilizes both post-peak responses.
 
 ![Recomputed response curves](reproduced/refinement.png)
+## Replacement candidates
+
+Run python recovery/candidates.py with NumPy. The checked-in NPZ contains
+16,384 unique geometry and reinforcement inputs generated with seed 14027.
+These are new candidates. They carry no load predictions or Abaqus labels.
+Counts use five balanced angle channels (0, 15, 30, 45, 60 degrees) per
+face on 36 by 20 cells of pitch 2.5 mm. Hole columns are superellipse
+half-axes in mm and exponent. Base ply counts 12 and 16 designate the
+paper thin and quasi-isotropic families respectively. Mass is a cell-centre
+estimate. The generator checks symmetry, budget, hole exclusion, maximum
+pair count and split isolation. Manufacturing checks near cutouts and
+continuous-area verification remain pending. Shape holdout takes precedence
+over load holdout. Use the stored split before fitting any model.
