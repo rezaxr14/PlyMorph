@@ -106,3 +106,29 @@ modes]. A repeated displacement means a damage cascade. The shell and
 membrane models differ in integration and damage evolution, so these
 differences cannot be attributed solely to relaxation. The instantaneous
 model is experimental and has not passed the reinforcement benchmarks.
+
+### Integration-point branch correction
+
+The integrated solver chooses tension or compression separately at each
+of the four quadrature points used to assemble the stiffness. Irreversible
+failure flags remain shared at element level for each repeated orientation.
+The centroid stress uses a separate local sign iteration for triggering new
+damage. The old formulation used a single centroid branch throughout the
+element. Both formulations enforce the same ten-iteration limit.
+
+Run integrated.py double full single_thick overlap in the same working
+directory as run_aligned.py. Run python mechanics/check_integrated.py
+from the checkout to check the saved histories, or add --fetch to collect
+the server files first. The histories end at the first 10% drop and do
+not establish convergence through the full post-peak response.
+
+| Case | Peak kN | Paper error | Maximum global sign iterations |
+|---|---:|---:|---:|
+| Single thin | 35.296 | +2.31% | 3 |
+| Single thick | 41.787 | -15.05% | 3 |
+| Double strips | 53.607 | -1.55% | 4 |
+| Overlap | 41.752 | -15.07% | 3 |
+
+The double-strip failure is resolved for these inputs. The other three
+peaks moved less than 2 N. This change cannot explain the thick and
+overlap discrepancies. The archived S4R Abaqus results remain separate.

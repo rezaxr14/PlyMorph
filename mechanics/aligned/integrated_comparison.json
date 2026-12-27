@@ -1,0 +1,38 @@
+[
+  {
+    "case": "full",
+    "paper_kN": 34.5,
+    "integrated_kN": 35.29636793280319,
+    "error_pct": 2.3083128487048965,
+    "abaqus_kN": 35.14729052734375,
+    "updates": 205,
+    "max_iterations": 3
+  },
+  {
+    "case": "single_thick",
+    "paper_kN": 49.19,
+    "integrated_kN": 41.78711526121805,
+    "error_pct": -15.04957255292122,
+    "abaqus_kN": 44.73151846313477,
+    "updates": 782,
+    "max_iterations": 3
+  },
+  {
+    "case": "double",
+    "paper_kN": 54.45,
+    "integrated_kN": 53.606760862137605,
+    "error_pct": -1.5486485543845685,
+    "abaqus_kN": 51.84674291992187,
+    "updates": 568,
+    "max_iterations": 4
+  },
+  {
+    "case": "overlap",
+    "paper_kN": 49.16,
+    "integrated_kN": 41.751620307662975,
+    "error_pct": -15.069934280587926,
+    "abaqus_kN": 44.30492041015625,
+    "updates": 782,
+    "max_iterations": 3
+  }
+]
