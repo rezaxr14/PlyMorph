@@ -1,0 +1,18 @@
+[
+  {
+    "case": "single_thick",
+    "sliding_abaqus_kN": 50.18592395019531,
+    "completed": true,
+    "last_mm": 3.0,
+    "sliding_event_kN": 50.49100030814987,
+    "sliding_first_kN": 21.904602194110144
+  },
+  {
+    "case": "overlap",
+    "sliding_abaqus_kN": 50.03603723144531,
+    "completed": false,
+    "last_mm": 2.8652548789978027,
+    "sliding_event_kN": 50.3089643252388,
+    "sliding_first_kN": 22.085207213862862
+  }
+]

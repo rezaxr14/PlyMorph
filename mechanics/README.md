@@ -132,3 +132,27 @@ not establish convergence through the full post-peak response.
 The double-strip failure is resolved for these inputs. The other three
 peaks moved less than 2 N. This change cannot explain the thick and
 overlap discrepancies. The archived S4R Abaqus results remain separate.
+
+### Grip sensitivity and benchmark interpretation
+
+The base paper specifies a fixed edge and axial motion only on the loaded
+edge (PDF page 8). The reinforcement study retains those conditions (PDF
+page 15). The clamped comparison above is therefore primary. The paper
+does not establish that grip elements were excluded from damage evaluation.
+
+The archived all-point fields show four fiber-damaged elements at the
+grip corners in the first saved frame with fiber damage in both cases.
+The sliding study removes lateral restraint except at node 2531 to
+eliminate translation. The archived shell decks and material routines
+match their clamped counterparts apart from those boundary lines.
+
+| Case | Sliding membrane onset kN | Sliding membrane peak kN | Sliding Abaqus peak kN |
+|---|---:|---:|---:|
+| Single thick | 21.905 | 50.491 | 50.186 |
+| Overlap | 22.085 | 50.309 | 50.036 provisional |
+
+The archived sliding overlap run stopped at 2.86525 mm after its first
+drop. The single thick shell run completed 3 mm. The new membrane runs
+ended at their first 10% drop. Run check_sliding.py to verify. The strong
+boundary sensitivity warrants refinement around the clamped corners.
+Releasing the grips does not reproduce the paper's stated experiment.
