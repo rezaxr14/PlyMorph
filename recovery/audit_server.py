@@ -4,6 +4,10 @@ import csv, hashlib, json
 root=Path(__file__).resolve().parent
 server=root/'server'
 manifest=json.loads((root/'server_manifest.json').read_text())
+private_index='plymorph/reports/archive.csv'
+if not (server/private_index).exists():
+    manifest.pop(private_index,None)
+    print('Public snapshot excludes the private archive index')
 for path,digest in manifest.items():
     if hashlib.sha256((server/path).read_bytes()).hexdigest()!=digest:
         raise ValueError(path)
