@@ -36,3 +36,15 @@ Relative to refined results, median absolute changes are 0.057% for
 stiffness and 7.49% for first-ply initiation. 722 of 1,024 first-ply
 estimates differ by more than 5%. Use these as mesh-specific screening
 features only. Local stress convergence remains unresolved.
+
+## Screening checkpoints
+
+screening/screening_v1.zip contains five PyTorch state dictionaries
+with normalization statistics and validation records. Extract inside
+a screening folder. See mechanics/transformer.py and
+mechanics/evaluate_screening.py in the source repository. Verify the
+ZIP digest in screening/validation.json before loading. Each member
+trained on 5,266 rows and selected its epoch on 623 validation rows.
+The validation set was used for model selection. No final test or
+out-of-distribution scores are reported. The ensemble predicts only
+mesh-specific linear solver outputs. It cannot predict ultimate strength.

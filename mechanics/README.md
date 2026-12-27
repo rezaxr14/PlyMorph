@@ -173,3 +173,23 @@ have different effects, so the peak is sensitive to element shape.
 These results do not establish a converged strength. Retain the original
 mesh as the comparison baseline. A coarser corner chosen by agreement
 with the paper would introduce selection bias.
+
+## Screening ensemble and experimental progressive labels
+
+Run transformer.py 14027 14028 14029 14030 14031 beside candidates_v1.npz
+and the extracted linear_v1 folder, then run evaluate_screening.py.
+The training host used PyTorch 2.14.1 on CPU. A convolutional stem
+embeds the symmetric quarter map, hole mask and radial coordinate into
+45 spatial tokens. Three attention blocks condition their normalization
+and gates on geometry, base family and transverse load. Three learned
+queries predict standardized log responses. AdamW trained each member for
+30 epochs. The selected checkpoint minimizes mean validation percentage
+error across all three outputs. Reloaded predictions were checked against
+the saved scores before averaging in physical units.
+
+The four uniaxial pilots in pilot_results use full mirrored meshes.
+Run check_pilot.py to verify the histories. event_batch.py extends these
+runs to feasible uniaxial training rows only and checks existing files
+before resuming. Results are experimental, mesh-dependent simulations.
+Only completed first-drop runs with verified histories can be considered
+for further research. No nonlinear values enter screening pretraining.

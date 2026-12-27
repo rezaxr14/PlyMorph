@@ -67,3 +67,24 @@ The clamped discrepancy remains unresolved.
 Run mechanics/plot_results.py from the project root. The plotted
 histories and numerical checks are described in the
 [mechanics notes](../mechanics/README.md).
+
+## Linear surrogate development
+
+We trained five conditioned spatial transformers on 5,266 feasible
+training rows and selected one checkpoint per seed using 623 validation
+rows. The quadratic ridge comparator used the same conditions and
+channel averages. The transformer additionally used spatial layout.
+Consequently this comparison measures both representation and model
+differences. Errors refer to the linear solver on the screening mesh.
+
+| Target | Ridge MAPE | Ensemble MAPE | Ensemble Spearman | Top 30 recovered |
+|---|---:|---:|---:|---:|
+| Axial stiffness | 1.30% | 0.37% | 0.9997 | 29 |
+| First-ply onset | 9.61% | 2.98% | 0.9896 | 27 |
+| Linear fiber onset | 10.26% | 2.66% | 0.9917 | 28 |
+
+Validation data informed checkpoint selection. These figures do not
+measure final test performance. In a separate 1,024-design mesh study,
+the median absolute first-ply change on refinement was 7.49%. Agreement
+with the screening mesh alone therefore cannot establish physical
+accuracy or transfer to progressive failure.
