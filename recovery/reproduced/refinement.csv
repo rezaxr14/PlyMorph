@@ -1,0 +1,13 @@
+layout,method,divisor,peak_kN,paper_kN,error_pct,fiber_count,tail_pct,fiber_jaccard
+single_thick,backward_euler,1,44.73152,49.19,-9.064,328,,
+single_thick,backward_euler,2,44.71858,49.19,-9.09,220,34.7936,0.4124
+single_thick,backward_euler,4,44.63329,49.19,-9.263,212,5.1863,0.8621
+single_thick,exponential,1,44.27441,49.19,-9.993,292,,
+single_thick,exponential,2,44.71796,49.19,-9.091,200,29.6742,0.4138
+single_thick,exponential,4,44.71647,49.19,-9.094,324,30.4694,0.4556
+overlap,backward_euler,1,44.30492,49.16,-9.876,340,,
+overlap,backward_euler,2,44.28895,49.16,-9.909,200,42.5743,0.4362
+overlap,backward_euler,4,44.28726,49.16,-9.912,324,30.8034,0.4556
+overlap,exponential,1,44.30223,49.16,-9.882,208,,
+overlap,exponential,2,44.28837,49.16,-9.91,216,6.6931,0.7667
+overlap,exponential,4,44.28697,49.16,-9.913,212,6.2581,0.7833

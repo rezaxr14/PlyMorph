@@ -69,3 +69,19 @@ before use. Run python recovery/remote.py --hub with the local HF_TOKEN in
 .env and the configured host to resume. The detached process in
 D:/plymorph-experiments/backup checks remote SHA-256 values before skipping
 files. Inspect status.json for verified files and errors.
+
+## Rebuilt post-peak analysis
+
+Run python recovery/refinement.py with NumPy and Matplotlib. For each
+increment refinement the script integrates the absolute reaction difference
+over the union of displacement samples, normalized by the coarser reaction
+area. Starts are rounded to the values recorded above. The largest
+difference from the historical table is 0.0023 percentage points.
+
+At the finest increment the backward Euler peaks are 44.633 kN for single
+thick and 44.287 kN for overlap, 9.26% and 9.91% below the reference.
+Switching to exponential relaxation lowers the overlap tail change from
+30.80% to 6.26% but raises the single thick change from 5.19% to 30.47%.
+Neither update consistently stabilizes both post-peak responses.
+
+![Recomputed response curves](reproduced/refinement.png)
