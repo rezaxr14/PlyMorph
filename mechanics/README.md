@@ -49,3 +49,20 @@ counts and approximately doubles the radial count. The patch is
 reassigned by element centroid, so this measures both discretization
 and patch representation sensitivity. Quarter symmetry requires balanced
 plies and both reflection symmetries. The hole boundary is polygonal.
+
+### Nested subdivision
+
+Run nested.py beside candidates_v1.npz. The archived nested.jsonl contains
+the 332 training cases in the first 1,024 candidates. nested_audit.py
+retrieves this file from D:/plymorph-experiments/labels and joins it to
+both audited archives. In nested_summary.json the three numbers are
+median, 95th percentile and maximum absolute percentage changes,
+normalized by the second result in each comparison.
+
+Splitting every quadrilateral into four while preserving polygon edges
+and ply assignments changes first-ply failure by 6.09% at the median.
+On that identical fine mesh, reassigning patches by child centroid
+changes it by 0.46% at the median and up to 48.45%. Rebuilding the fine
+mesh changes it by a further 0.06% at the median. These absolute changes
+are not additive. The first comparison combines improved displacement
+resolution with movement of stress sampling points toward boundaries.
