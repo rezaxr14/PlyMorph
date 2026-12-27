@@ -1,0 +1,39 @@
+{
+  "cases": {
+    "731": {
+      "deck": "8d03d98152fedc0ad465c33cf4e83dacf7eeb05c0c996688bbb9d4289951bc74",
+      "candidate": "533540dad54978ddf7023c779e99011c9b7036e48ec7b5af58e0bafd7c7e053f",
+      "elements": 5520,
+      "section_points": 258336
+    },
+    "732": {
+      "deck": "a3241f7dafd67408b22ec1769b669b94f3949004c067744c5ea28ab02cad41df",
+      "candidate": "a8ea367e636b845eba5cd7d75413a1619b9baa1de2ddd3f10f24ac7c18cd7328",
+      "elements": 5520,
+      "section_points": 255936
+    },
+    "733": {
+      "deck": "6132ad736865397cdd4bd65efcd1064967dbb1d0e222b527af3dad24ae5f0b36",
+      "candidate": "b95c7116dea41ae9eb9735ee3daa49074c417c90d9986691dae4474441bcb441",
+      "elements": 5520,
+      "section_points": 255264
+    },
+    "734": {
+      "deck": "39a461be2b1fe8e8ddf5268af1dfd51b0992d75259bb2be94eed9b3071df1555",
+      "candidate": "cae4bf3546d5c9c500881a6b7214dcf06126da32827d3d44c577e53d8fbf3756",
+      "elements": 5520,
+      "section_points": 255936
+    },
+    "735": {
+      "deck": "9b8da0662b2df554481b399848c85dbb37d6431f34faa88baca77687607a3b2d",
+      "candidate": "33e0b11f5090ac99c683047bf99750e264679300d649fb39d991ab90ebe09b88",
+      "elements": 5520,
+      "section_points": 255936
+    }
+  },
+  "source": {
+    "umat.for": "77b65222f3319cb33a8cbfdc285fd24a8aa8a433da1e48e760204976cda741fb",
+    "run_reinforced.cmd": "75ab2eafc9dda1f470ac68f9ff76b4922dec5d7314628ecafc51d1fdf5ad96e8",
+    "extract_progressive.py": "067a1ea7de4bbdea0181b55d79e75bbb854368a2ac6ccb55b0583d4171a6ca46"
+  }
+}
