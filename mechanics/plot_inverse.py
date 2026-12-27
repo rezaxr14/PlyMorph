@@ -45,5 +45,5 @@ ax.set(xlabel='Axial displacement (mm)',ylabel='Reaction (kN)',xlim=(0,2.1),ylim
 ax.grid(alpha=.2)
 ax.legend(ncol=5,loc='upper left',fontsize=8,frameon=False)
 ax.spines[['right','top']].set_visible(False)
-fig.savefig(root/'paper/figures/inverse.png',dpi=135)
+fig.savefig(root/'paper/figures/inverse.png',dpi=320)
 print([int(c.sum(0).max()) for c in maps['counts']])

@@ -1,0 +1,154 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,graphicx,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{173F5C}
+\definecolor{warm}{HTML}{A34720}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink}
+\pagestyle{myheadings}
+\markright{\small\sffamily\color{ink} PLYMORPH \quad / \quad RESEARCH DRAFT}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\parttitle}[1]{\section{\color{ink}#1}}
+\newcommand{\subhead}[1]{\par\textbf{\color{ink}#1}\par\nobreak}
+\newcommand{\figcap}[2]{\par{\small\textbf{\color{ink}Figure #1.} #2\par}}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\bfseries\color{warm} PLYMORPH \quad / \quad WORKING PAPER \quad / \quad PRELIMINARY RESULTS}
+
+\vspace{6mm}
+{\Huge\bfseries\color{ink}Grip sensitivity and reinforcement screening in open-hole laminates\par}
+\vspace{3mm}
+{\large A comparison of shell simulations, event-driven damage and spatial transformer predictions\par}
+
+\subhead{Abstract}
+We investigated how grip discretization affects the apparent strength of locally reinforced composite plates. A plane-stress membrane solver reproduced the initial stiffness of four shell models within 1.32\%. Predicted peaks differed from published numerical results by $+2.31\%$ for a thin patch and $-1.55\%$ for double strips, but by approximately $-15\%$ for a thick patch and overlapping patches. Changing the terminal element dimensions at fixed element count shifted the latter two peaks across a combined range of 38.46--45.80 kN. We also generated 16,384 linear simulations and trained five spatial transformers. The ensemble predicted first-ply onset with a mean absolute percentage error of 2.98\% on validation data. In five fixed-condition pools, the eight highest-ranked candidates included the best computed first-ply design in every pool. The median onset change on mesh refinement was 7.49\%, limiting the physical interpretation of screening accuracy.
+
+\textbf{Keywords}\quad laminated composites, open-hole tension, progressive failure, local reinforcement, design screening
+
+\parttitle{Research question}
+An effective patch can redistribute stress away from a cutout. If damage then starts at a grip, the measured benefit can depend on how that grip is represented. We ask whether a model that captures initial stiffness also captures the first major loss of load capacity. A second question concerns the usefulness of a learned model for proposing candidates when its training targets are themselves mesh-sensitive.
+
+Kaya and Sonmez \cite{kaya2025} optimized local rectangular reinforcements and reported numerical results for four layouts. We use their Table~5 as a comparison set. We distinguish these published numerical predictions from experimental measurements throughout. The analysis combines archived shell histories, new membrane simulations and new design-screening calculations.
+
+\subhead{Scope}
+The principal comparisons retain the published transverse grip constraints. The sliding-grip calculations test a mechanism. The learning experiments predict linear responses only. New shell calculations on selected layouts are pending and do not contribute to the reported performance.
+
+\newpage
+\parttitle{Plate model and failure calculations}
+The reference plate measures $200\times50$ mm and has a central circular opening of radius 10 mm. The base laminate is $[0_2/45_2/{-45}_2]_s$ with 0.125 mm plies. We add balanced pairs on both faces. At the left edge both in-plane displacements vanish. At the right edge the axial displacement is prescribed and transverse displacement is zero. The archived S4R shell analyses constrain out-of-plane motion, use geometric nonlinearity and allow a gradual stiffness update.
+
+\subhead{Constitutive assumptions}
+We use $E_1=130$ GPa, $E_2=9$ GPa, $G_{12}=4.25$ GPa and $\nu_{12}=0.34$. Longitudinal strengths are 2330 MPa in tension and 1500 MPa in compression. The corresponding transverse strengths are 47 and 235 MPa. In-plane shear strength is 79 MPa. The longitudinal index is the larger of $\sigma_{11}/2330$ and $-\sigma_{11}/1500$ for stresses in MPa. The transverse criterion uses the three Puck-type branches implemented in the recovered material routine, with inclination parameters 0.35, 0.30 and 0.25. We use the positive magnitude of the compression strength in the compression branch. The branch transition requires further sensitivity analysis.
+
+\subhead{Event-driven membrane calculation}
+Bilinear quadrilaterals integrate stiffness at four Gauss points. Each ply orientation in an element shares four irreversible tension and compression flags for fiber and matrix failure. Fiber damage removes 99.9\% or 90\% of the corresponding modulus in tension or compression. Matrix damage removes 80\% in either sign. The retained shear fraction is the product of retained fractions for all activated modes.
+
+At a fixed damage state $d$ and consistent active branches, the membrane problem is linear. For imposed displacement $s$ in mm, the unit-displacement reaction and stress fields scale by $s$. The failure indices $I_j$ are homogeneous of degree one along a positive loading ray. For eligible modes $j$, this gives
+\[
+  s_{\mathrm{next}}=\max\left(s,\frac{1}{\max_j I_j(1;d)}\right).
+\]
+We update all newly critical modes at the element centroid and restore equilibrium at the same displacement. Each Gauss point independently selects the tensile or compressive stiffness from the stress sign. A separate centroid iteration evaluates damage onset. Failure to stabilize within ten iterations invalidates the step.
+
+\subhead{Response measures}
+First-ply onset is the first damage event anywhere on the plate. We report the highest reaction preceding the first decrease of at least 10\% from the running maximum. A run ending before that decrease provides no accepted peak. On a 256-element pilot, an 8,000-increment reference gave 27.080 kN versus 27.076 kN with event stepping. This comparison isolates stepping error on a coarse mesh.
+
+\newpage
+\parttitle{Reinforced benchmarks}
+The membrane and shell calculations share nodal coordinates, connectivity and ply populations. Initial stiffness was estimated from the median reaction divided by displacement between 0.01 and 0.1 mm. Relative differences from the shell model ranged from 0.145\% to 1.310\%.
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{figures/aligned.png}
+\end{center}
+\figcap{1}{Reaction histories for the four layouts. Dashed lines mark published numerical peaks. Vertical membrane segments indicate redistribution at fixed displacement. The membrane traces stop at the first major drop.}
+
+\begin{center}
+\small
+\textbf{Table 1.} Peak reactions (kN) and signed membrane errors relative to the paper.\\[4pt]
+\begin{tabular}{lrrrr}
+\toprule
+Layout & Paper & Abaqus & Membrane & Error\\
+\midrule
+Single thin & 34.50 & 35.15 & 35.30 & $+2.31\%$\\
+Single thick & 49.19 & 44.73 & 41.79 & $-15.05\%$\\
+Double strips & 54.45 & 51.85 & 53.61 & $-1.55\%$\\
+Overlap & 49.16 & 44.30 & 41.75 & $-15.07\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The initial implementation applied a single centroid stiffness branch throughout each element. It failed to establish a consistent branch for double strips. With separate Gauss-point branches, all four benchmarks reached the first major drop in at most four sign iterations per equilibrium solve. The other three peak reactions changed by less than 2 N each. The discrepancy for the thick and overlapping patches therefore persists after correcting branch selection.
+
+\newpage
+\parttitle{Grip and mesh sensitivity}
+For single thick and overlap, the first sampled matrix and fiber damage each occurred in four corner elements at the grips. Sampling all three section points in every ply reproduced the earlier element flags across 18 output frames per case. Thus additional section output did not uncover an earlier damaged region in those saved frames.
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{figures/grips.png}
+\end{center}
+\figcap{2}{End-column width and corner height factors at fixed connectivity. The first row uses the original mesh. Each case contains 4,032 elements.}
+
+Halving the axial spacing alone reduced the thick-patch peak by 3.09 kN. Halving the transverse spacing alone increased it by 1.67 kN. Both layouts retained the same central 150 mm of mesh, where the linear first-ply estimate varied by less than 0.3 N across the five spacing choices. Choosing a spacing solely to reproduce a reference peak would obscure this sensitivity.
+
+Allowing transverse contraction at both ends raised membrane peaks to 50.49 and 50.31 kN. The corresponding shell peaks were 50.19 and 50.04 kN. The second shell run stopped at 2.865 mm after a major drop. Pages 8 and 15 of the reference article specify restrained grips for this comparison \cite{kaya2025}. We therefore exclude the released-grip runs from Table~1.
+
+\subhead{Fracture-energy feasibility}
+A separate unreinforced study used proxy opening and shear toughnesses of 0.277 and 0.788 N/mm from IM7/8552 \cite{nasa}. The revised model tests $R=I^2/[L(W_n/G_n+W_s/G_s)]>1$ at initiation, where $L$ is the element characteristic length and $W_n,W_s$ are elastic energy densities. The 1,650-, 3,300- and 4,000-element analyses violated this condition at 1.224, 1.270 and 1.247 mm, respectively. None reached a major drop. The last two failures were near a grip. These runs remain diagnostics and provide no strength estimates.
+
+\newpage
+\parttitle{Screening model}
+We represented reinforcement as counts of balanced ply pairs at $0^\circ$, $15^\circ$, $30^\circ$, $45^\circ$ and $60^\circ$ on a $36\times20$ grid with 2.5 mm pitch. Linear simulations used reflection symmetry. Mirrored full-plate checks reproduced the quarter-model reactions and initiation loads for the four tested load ratios. The regenerated population comprised 16,384 unique inputs. One design exceeded its mesh-based mass budget and was excluded from feasible selections.
+
+\subhead{Numerical uncertainty in the labels}
+For the first 1,024 candidates we approximately doubled the mesh resolution along each axis. The median absolute change relative to the refined result was 0.057\% for stiffness, 7.49\% for first-ply onset and 7.51\% for linear fiber onset. Of these cases, 722 had first-ply changes greater than 5\%. A separate nested study on 332 training designs preserved the polygonal hole and assigned parent plies to all four child cells. First-ply loads changed by 6.09\% at the median. Reassigning plies on the same fine mesh by child centroid produced a median change of 0.46\% and a maximum of 48.45\%. These absolute changes are not additive.
+
+\subhead{Training and selection}
+A convolutional stem maps the symmetric quarter design, hole mask and radial coordinate to 45 tokens. Three attention blocks use the opening geometry, base family and loading ratio to modulate their normalization and residual gates. Three learned queries predict standardized log stiffness, log first-ply load and log linear fiber onset. Five random initializations each trained for 30 epochs on 5,266 training examples. The checkpoint with the lowest mean validation percentage error across the three responses was retained for each seed. We averaged predictions in physical units.
+
+\begin{center}
+\small
+\textbf{Table 2.} Validation performance on 623 examples used for checkpoint selection.\\[4pt]
+\begin{tabular}{lrrrr}
+\toprule
+Response & Ridge MAPE & Ensemble MAPE & Spearman & Top 30 found\\
+\midrule
+Stiffness & 1.30\% & 0.375\% & 0.9997 & 29\\
+First-ply onset & 9.61\% & 2.98\% & 0.9896 & 27\\
+Linear fiber onset & 10.26\% & 2.66\% & 0.9917 & 28\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Quadratic ridge regression used the same conditions and spatially averaged channel counts. The transformer also had access to the arrangement of the reinforcement. The improvement therefore measures differences in both representation and model. The final test and out-of-distribution partitions remain reserved. These validation errors describe agreement with the screening mesh. They do not establish physical predictive accuracy.
+
+\newpage
+\parttitle{Fixed-condition inverse screening}
+We fixed the hole radius at 10 mm and the added mass cap at 15\% for the thin laminate under uniaxial loading. For each of five seeds we projected 128 smooth random fields to symmetric 5 mm blocks outside the cutout. Each block accommodates up to two pairs per face. A second pair requires a surrounding first layer. A bounding rectangle around the opening gives a conservative mass allowance.
+
+\begin{center}
+\includegraphics[width=.95\linewidth]{figures/inverse.png}
+\end{center}
+\figcap{3}{Reinforcement maps over the central $90\times50$ mm and corresponding full-plane membrane histories. Split cells contain two pairs. Labels give the seed and simulated peak.}
+
+The ensemble ranked each pool by predicted first-ply onset. We evaluated the top eight with the linear solver and selected the design with the largest computed onset. We also solved the remaining candidates to audit the ranking. In every pool, the shortlist contained the best linear candidate and five or six of the eight highest computed onsets. Across pools, Spearman correlations ranged from 0.911 to 0.932.
+
+Mesh refinement reduced the five selected onsets by 1.7--3.5\%. Full-plane progressive simulations on the screening meshes gave peaks from 38.91 to 42.81 kN, with the highest value for seed 731. Because we evaluated progressive response only for the selected maps, we cannot infer the highest ultimate strength in each pool.
+
+\newpage
+\parttitle{Interpretation and limitations}
+Global stiffness is a weak diagnostic for the local damage process. Small changes in initial slope coexist with large differences in strength when damage localizes near idealized grip constraints. Fixed element counts also conceal changes in element aspect ratio and stress sampling. The first priority for validation is to separate boundary sensitivity from material softening without selecting a mesh for its agreement with the published peaks.
+
+The instantaneous membrane calculation and relaxed shell calculation differ in integration, geometry update and damage evolution. Their difference cannot be attributed uniquely to a single mechanism. The unreinforced energy study further shows that a successful pure-shear material-point check does not establish admissibility throughout a plate. The fracture inputs used for that sensitivity experiment come from a different material system.
+
+The fixed-condition experiment supports shortlisting within the tested candidate pools. It does not establish generalization to new opening shapes, a manufacturing qualification, or an improvement in ultimate strength over the published layouts. Matched shell decks have been generated for all five selected designs. The additional pairs were ordered by ascending absolute angle and mirrored about the mid-plane because the count maps alone do not define through-thickness order.
+
+\subhead{Reproducibility}
+The \href{https://github.com/rezaxr14/PlyMorph}{PlyMorph repository} contains input decks, code, saved benchmark curves and verification scripts. The \href{https://huggingface.co/datasets/Reza-Nadimi/polymorph}{data archive} contains screening inputs, labels, checkpoints and an evolving collection of solver databases. Incomplete histories are retained for diagnosis. The archived opening and shear toughnesses are traceable to \href{https://ntrs.nasa.gov/citations/20200003456}{NASA record 20200003456}. The reference article is available under \href{https://doi.org/10.1007/s00158-025-04041-8}{DOI 10.1007/s00158-025-04041-8}.
+
+\subhead{Draft status}
+This working draft was prepared with AI assistance for code reconstruction, numerical analysis, plotting and writing. Author review, contribution statements, external validation and the final experimental protocol remain outstanding.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
