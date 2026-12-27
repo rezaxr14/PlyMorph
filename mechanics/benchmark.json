@@ -1,0 +1,62 @@
+{
+  "full": {
+    "critical_xy_mm": [
+      2.2427189325,
+      -10.2740084875
+    ],
+    "gauge_fpf_N": 17354.59419287145,
+    "stiffness_N_mm": 21573.963545063016,
+    "linear_fpf_N": 17354.59419287145,
+    "linear_fiber_N": 37279.31823048415,
+    "element": 77,
+    "angle": -45.0,
+    "mode": "matrix",
+    "abaqus_N_mm": 21542.764313389656,
+    "error_pct": 0.14482464376202042
+  },
+  "single_thick": {
+    "critical_xy_mm": [
+      98.8109375,
+      24.497500000000002
+    ],
+    "gauge_fpf_N": 21976.44711326651,
+    "stiffness_N_mm": 23039.13340362438,
+    "linear_fpf_N": 17739.3553800712,
+    "linear_fiber_N": 46000.39907173618,
+    "element": 4032,
+    "angle": -45.0,
+    "mode": "matrix",
+    "abaqus_N_mm": 23001.68678972475,
+    "error_pct": 0.16279942528543145
+  },
+  "double": {
+    "critical_xy_mm": [
+      -3.63731999225,
+      -9.36533547325
+    ],
+    "gauge_fpf_N": 24212.47966598647,
+    "stiffness_N_mm": 25347.35692986769,
+    "linear_fpf_N": 24212.47966598647,
+    "linear_fiber_N": 51486.32079131954,
+    "element": 105,
+    "angle": 45.0,
+    "mode": "matrix",
+    "abaqus_N_mm": 25019.49273815348,
+    "error_pct": 1.3104350081975635
+  },
+  "overlap": {
+    "critical_xy_mm": [
+      98.83156249999999,
+      -24.494999999999997
+    ],
+    "gauge_fpf_N": 22153.14478417116,
+    "stiffness_N_mm": 22772.799384476006,
+    "linear_fpf_N": 17671.982249608256,
+    "linear_fiber_N": 45896.61531251037,
+    "element": 2976,
+    "angle": 45.0,
+    "mode": "matrix",
+    "abaqus_N_mm": 22735.059411550683,
+    "error_pct": 0.1659990072695683
+  }
+}
