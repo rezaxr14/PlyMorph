@@ -156,3 +156,20 @@ drop. The single thick shell run completed 3 mm. The new membrane runs
 ended at their first 10% drop. Run check_sliding.py to verify. The strong
 boundary sensitivity warrants refinement around the clamped corners.
 Releasing the grips does not reproduce the paper's stated experiment.
+
+### Clamped grip grading
+
+Run python mechanics/check_grip.py to audit the saved traces. grip.py
+changes only the final four axial intervals at each end. Factors in
+grip_results/sensitivity.csv scale the end column width and outermost
+transverse element height at the grip. The mesh keeps all 4,032 elements,
+connectivity, plies, grip constraints and all nodes within 75 mm of
+the centre. Eight graded variants reached a first 10% drop.
+
+Single thick peaks span 38.70 to 45.80 kN and overlap peaks span
+38.46 to 45.79 kN. The central first-ply estimate varies by less than
+0.3 N in each case. Independent changes to axial and transverse spacing
+have different effects, so the peak is sensitive to element shape.
+These results do not establish a converged strength. Retain the original
+mesh as the comparison baseline. A coarser corner chosen by agreement
+with the paper would introduce selection bias.
