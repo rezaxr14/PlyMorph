@@ -11,3 +11,4 @@ __pycache__/
 recovery/tmp*/
 recovery/early/HANDOFF*
 recovery/server/plymorph/reports/archive.csv
+!paper/draft.pdf
