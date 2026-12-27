@@ -1,0 +1,32 @@
+[
+  {
+    "case": "full",
+    "paper_kN": 34.5,
+    "abaqus_kN": 35.14729052734375,
+    "event_kN": 35.29636786148238,
+    "error_pct": 2.3083126419779054,
+    "updates": 205
+  },
+  {
+    "case": "single_thick",
+    "paper_kN": 49.19,
+    "abaqus_kN": 44.73151846313477,
+    "event_kN": 41.785523470518164,
+    "error_pct": -15.05280855759673,
+    "updates": 782
+  },
+  {
+    "case": "double",
+    "paper_kN": 54.45,
+    "abaqus_kN": 51.84674291992187,
+    "status": "failed"
+  },
+  {
+    "case": "overlap",
+    "paper_kN": 49.16,
+    "abaqus_kN": 44.30492041015625,
+    "event_kN": 41.750019313890625,
+    "error_pct": -15.073190980694406,
+    "updates": 783
+  }
+]

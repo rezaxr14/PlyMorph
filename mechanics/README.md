@@ -83,3 +83,26 @@ viscous relaxation or fracture energy regularization.
 The 256-element pilot tests the algorithm only. The 8,000-step reference
 and event-driven peak differed by 0.016%. Both exceed the thin open-hole
 paper peak of 21.44 kN. Do not use this coarse pilot for calibration.
+
+### Aligned mesh comparison
+
+The server ran run_aligned.py with four folders containing the verified
+model.inp files from recovery/server/plymorph/runs/aligned. The collector
+checks monotone displacement and damage, linear onset and first major drop.
+The double-strip run and a local retry using retry_double.py both reached
+the ten-iteration sign limit. The latter used eight individual branch
+updates after two simultaneous attempts. No peak was accepted for either.
+
+| Case | Paper kN | Archived Abaqus kN | Instantaneous kN |
+|---|---:|---:|---:|
+| Single thin | 34.50 | 35.147 | 35.296 |
+| Single thick | 49.19 | 44.732 | 41.786 |
+| Double strips | 54.45 | 51.847 | unresolved |
+| Overlap | 49.16 | 44.305 | 41.750 |
+
+The aligned directory contains the complete accepted event traces with
+rows [displacement mm, axial reaction N, cumulative flagged orientation
+modes]. A repeated displacement means a damage cascade. The shell and
+membrane models differ in integration and damage evolution, so these
+differences cannot be attributed solely to relaxation. The instantaneous
+model is experimental and has not passed the reinforcement benchmarks.

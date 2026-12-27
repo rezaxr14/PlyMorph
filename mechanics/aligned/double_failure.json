@@ -1,0 +1,1 @@
+{"case": "double", "failure": "ArithmeticError: Stress sign did not stabilize in 10 iterations"}

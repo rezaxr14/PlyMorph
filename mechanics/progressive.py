@@ -17,7 +17,9 @@ def damaged_q(flags,positive):
     return q
 
 class Coupon:
-    def __init__(self,nodes,conn,angles,plies):
+    def __init__(self,nodes,conn,angles,plies,*,pivot=False):
+        self.pivot=pivot
+        self.pivots=0
         self.e,self.a=np.nonzero(plies)
         self.weight=plies[self.e,self.a]*.125
         self.T=transform(angles)[self.a]
@@ -31,7 +33,7 @@ class Coupon:
         self.B=gradients(nodes[conn],0,0)[0]
 
     def equilibrium(self,flags,positive):
-        for _ in range(10):
+        for iteration in range(10):
             q=damaged_q(flags,positive)
             A=np.zeros((len(self.dofs),3,3))
             np.add.at(A,self.e,(self.T.transpose(0,2,1)@q@self.T)*self.weight[:,None,None])
@@ -51,7 +53,15 @@ class Coupon:
             signs=stress[:,:2]>=0
             if np.array_equal(signs,positive) or np.array_equal(damaged_q(flags,signs),q):
                 return float(k),stress,signs
-            positive=signs
+            if self.pivot and iteration>=2:
+                # Update only branches with sign-dependent stiffness.
+                discrepant=(signs!=positive)&np.column_stack([flags[:,0]|flags[:,1],flags[:,2]^flags[:,3]])
+                pivot=np.argmax(np.where(discrepant,abs(stress[:,:2]),-1))
+                positive=positive.copy()
+                positive.flat[pivot]=signs.flat[pivot]
+                self.pivots+=1
+            else:
+                positive=signs
         raise ArithmeticError('Stress sign did not stabilize in 10 iterations')
 
     def run(self,limit=3.,steps=None,drop=.1,policy='all',max_updates=10000):
