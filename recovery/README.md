@@ -51,3 +51,21 @@ midpoints. Report flags as sampled and verify full coverage before relying
 on absence of damage there. This is a field output limitation. Reaction
 histories are independent of these counts. The original local Git history,
 AI checkpoints and full manuscript source remain unverified.
+
+## Full section output reruns
+
+Run python recovery/verify_coverage.py. Both 812-row histories agree
+with the original aligned runs. All 18 saved frames per case reproduce
+the legacy element flags. Including all three points per ply adds no
+flagged elements in either mode. Final fiber/matrix element counts are
+340/2272 for overlap and 328/2256 for single thick. This checks output
+sampling only. It does not establish increment convergence.
+
+## Database backup
+
+The public dataset is https://huggingface.co/datasets/Reza-Nadimi/polymorph.
+It includes diagnostic and incomplete experiments. Check solver completion
+before use. Run python recovery/remote.py --hub with the local HF_TOKEN in
+.env and the configured host to resume. The detached process in
+D:/plymorph-experiments/backup checks remote SHA-256 values before skipping
+files. Inspect status.json for verified files and errors.

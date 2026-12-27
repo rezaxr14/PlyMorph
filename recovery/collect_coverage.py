@@ -8,7 +8,7 @@ ps=r"""
 Set-Location D:\plymorph-experiments\runs\ply_coverage\allpoints_CASE
 $env:TEMP=$PWD.Path
 $env:TMP=$PWD.Path
-if((Get-Content solver.exit) -ne 0 -or !(Select-String 'COMPLETED SUCCESSFULLY' model.sta -Quiet)){throw 'Incomplete'}
+if((Get-Content solver.exit -Raw).Trim() -ne '0' -or !(Select-String 'COMPLETED SUCCESSFULLY' model.sta -Quiet)){throw 'Incomplete'}
 $m=[IO.MemoryStream]::new([Convert]::FromBase64String('BLOB'))
 $z=[IO.Compression.GzipStream]::new($m,[IO.Compression.CompressionMode]::Decompress)
 [IO.File]::WriteAllText("$PWD/check.py",[IO.StreamReader]::new($z).ReadToEnd())
@@ -29,7 +29,9 @@ foreach($f in 'results/reaction.csv','coverage.json'){
 """
 for name in sys.argv[1:]:
     assert name in ('single_thick','overlap')
-    result=subprocess.check_output([sys.executable,str(root/'remote.py'),ps.replace('CASE',name).replace('BLOB',blob)])
+    proc=subprocess.run([sys.executable,str(root/'remote.py'),ps.replace('CASE',name).replace('BLOB',blob)],capture_output=True)
+    if proc.returncode: sys.exit(proc.stdout[:600])
+    result=proc.stdout
     lines=result.decode().split('DATA')[-1].split()
     deck=(root/'reproduced'/(name+'.inp')).read_bytes().split(b'*Element Output')[0]+b'*Element Output, directions=YES, ALLSECTIONPTS\nSDV\n*End Step\n'
     data=[deck,(root/'reproduced/umat.for').read_bytes()]+[gzip.decompress(base64.b64decode(x)) for x in lines[4:]]

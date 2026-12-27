@@ -8,8 +8,33 @@ with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
     env=dict(os.environ,SSH_ASKPASS=str(ask),SSH_ASKPASS_REQUIRE='force',DISPLAY='dummy',PLY_SSH_PASS=cfg['PASS'])
     ps="$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue';Set-Location $env:USERPROFILE/Desktop/plymorph; "+sys.argv[1]
     cmd=['ssh','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=15','-o','NumberOfPasswordPrompts=1',cfg['USER']+'@'+cfg['IP'],'powershell.exe -NoProfile -NonInteractive -EncodedCommand '+base64.b64encode(ps.encode('utf-16le')).decode()]
-    r=subprocess.run(cmd,env=env,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    payload=b''
+    if sys.argv[1]=='--hub':
+        import gzip
+        pdir=Path(__file__).parent
+        token=next(line.split('=',1)[1] for line in Path('.env').read_text(encoding='utf-8-sig').splitlines() if line.startswith('HF_TOKEN=')).strip().strip('"').strip("'")
+
+        blob=base64.b64encode(gzip.compress((pdir/'hub_upload.py').read_bytes())).decode()
+        setup="Set-Location D:/plymorph-experiments/backup; "+"""$m=[IO.MemoryStream]::new([Convert]::FromBase64String('BLOB'))
+$z=[IO.Compression.GzipStream]::new($m,[IO.Compression.CompressionMode]::Decompress)
+[IO.File]::WriteAllText("$PWD/hub_upload.py",[IO.StreamReader]::new($z).ReadToEnd())
+$rsa=[Security.Cryptography.RSACryptoServiceProvider]::new(2048)
+$rsa.ToXmlString($true)|ConvertTo-SecureString -AsPlainText -Force|ConvertFrom-SecureString|Set-Content key.dpapi
+$rsa.ToXmlString($false)
+""".replace("BLOB",blob)
+        cmd[-1]='powershell.exe -NoProfile -NonInteractive -EncodedCommand '+base64.b64encode(setup.encode('utf-16le')).decode()
+        pub=subprocess.check_output(cmd,env=env,input=b'',timeout=60).decode().strip()
+        assert pub.startswith('<RSAKeyValue>')
+        enc='''$r=[Security.Cryptography.RSACryptoServiceProvider]::new()
+$r.FromXmlString($env:PUBLIC_XML)
+[Convert]::ToBase64String($r.Encrypt([Text.Encoding]::UTF8.GetBytes($env:HF_TOKEN),$true))'''
+        cipher=subprocess.check_output(['powershell','-NoProfile','-Command',enc],
+                    env=dict(os.environ,PUBLIC_XML=pub,HF_TOKEN=token)).decode().strip()
+        ps=(pdir/'start_hub.ps1').read_text().replace('CIPHER',cipher)
+        cmd[-1]='powershell.exe -NoProfile -NonInteractive -EncodedCommand '+base64.b64encode(ps.encode('utf-16le')).decode()
+    r=subprocess.run(cmd,env=env,input=payload,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     msg=r.stdout.decode(errors='replace')
+    if sys.argv[1]=='--hub':msg=msg.replace(token,'[redacted]')
     for k in ['IP','PASS','GITHUB_TOKEN']:
         if cfg.get(k):msg=msg.replace(cfg[k],'[redacted]')
     print(msg)
