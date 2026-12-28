@@ -1,0 +1,72 @@
+[
+  {
+    "seed": 731,
+    "sha256": "2f5c6afe207769aebadc700ed0d5f6949492db3f340aa17ddf4dd07b1d8496c8",
+    "feasible": 500,
+    "nondominated": 11,
+    "index": 467,
+    "mass_pct": 12.379485965605184,
+    "first_N": 17280.11141466281,
+    "fiber_N": 40489.882576378935,
+    "fine_N": 16516.41073245353,
+    "fine_mass_pct": 12.389929418211903,
+    "best_initial_N": 16620.878254810505,
+    "best_at_128_N": 16918.469015185703
+  },
+  {
+    "seed": 732,
+    "sha256": "0e68b6aa250a047bff38a0c658e3d572f32d50a007764a4cf480bd44b3eda7b9",
+    "feasible": 500,
+    "nondominated": 12,
+    "index": 474,
+    "mass_pct": 14.449709798264621,
+    "first_N": 17510.4937777842,
+    "fiber_N": 41004.622959451786,
+    "fine_N": 16786.495557528364,
+    "fine_mass_pct": 14.436632708701026,
+    "best_initial_N": 16560.489508087085,
+    "best_at_128_N": 16560.489508087085
+  },
+  {
+    "seed": 733,
+    "sha256": "406c0c7b9e8cb8556a3acbfde3baf782ddab35f18e4c1f4d3667d79d86a951d7",
+    "feasible": 500,
+    "nondominated": 12,
+    "index": 424,
+    "mass_pct": 13.776767357143523,
+    "first_N": 18016.987847339136,
+    "fiber_N": 42829.79582597328,
+    "fine_N": 17471.35997906198,
+    "fine_mass_pct": 13.757145534757278,
+    "best_initial_N": 17105.290541456437,
+    "best_at_128_N": 17105.290541456437
+  },
+  {
+    "seed": 734,
+    "sha256": "2ee457d36f2b93752e5dada4151aec7df4763d0dd55341b56374d39be4108f03",
+    "feasible": 500,
+    "nondominated": 11,
+    "index": 415,
+    "mass_pct": 14.111226068213778,
+    "first_N": 17904.622693999616,
+    "fiber_N": 42662.81303446679,
+    "fine_N": 17481.951384990305,
+    "fine_mass_pct": 14.097026079583527,
+    "best_initial_N": 17292.811978596277,
+    "best_at_128_N": 17581.210834821988
+  },
+  {
+    "seed": 735,
+    "sha256": "0c73fb7ef87be1792ec87b9c9f7b566f782a16c6d25fa056e1030b2f4ca48471",
+    "feasible": 500,
+    "nondominated": 16,
+    "index": 320,
+    "mass_pct": 14.10788966472644,
+    "first_N": 17359.252287793373,
+    "fiber_N": 41463.0170823299,
+    "fine_N": 17036.072429802127,
+    "fine_mass_pct": 14.088959241938692,
+    "best_initial_N": 16594.528256626647,
+    "best_at_128_N": 16831.496882886473
+  }
+]
