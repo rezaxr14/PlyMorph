@@ -123,6 +123,30 @@ Linear fiber onset & 10.26\% & 2.66\% & 0.9917 & 28\\
 Quadratic ridge regression used the same conditions and spatially averaged channel counts. The transformer also had access to the arrangement of the reinforcement. The improvement therefore measures differences in both representation and model. The final test and out-of-distribution partitions remain reserved. These validation errors describe agreement with the screening mesh. They do not establish physical predictive accuracy.
 
 \newpage
+\parttitle{Predicting progressive membrane response}
+Of 1,774 uniaxial histories from the original training partition, 1,773 reached a 10\% reaction drop from the running maximum. We excluded the remaining design from both regressions because its 3 mm displacement limit left its peak unresolved. We kept all designs with the same pair of hole half-axes and exponent together. The fit, calibration and internal validation sets contained 213, 70 and 70 geometries respectively (1,084, 360 and 329 designs).
+
+\subhead{How much does a linear solve add?}
+We fitted Gaussian kernel ridge regression to log loads using cutout dimensions, base ply count, mass and reinforcement moments. A second model used linear fiber onset as a reference and learned log load ratios. Its additional inputs included linear onset loads, stiffness, critical location and orientation, and mesh mass. The constant-ratio baseline multiplied linear fiber onset by the geometric mean target ratio in the fit set. All three models used the same validation designs.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Model & Fiber MAPE & Peak MAPE & Peak rank $\rho$\\
+\midrule
+Geometry and reinforcement & 6.39\% & 5.86\% & 0.948\\
+Constant ratio & 2.62\% & 4.87\% & 0.969\\
+Learned ratio & 0.83\% & 2.23\% & 0.988\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The learned ratio more than halved mean absolute percentage error (MAPE) for peak load relative to a constant correction. Both ratio models still require a linear solve for every candidate. All three shortlists of ten contained the largest simulated peak in the pooled validation set. This pooled ranking mixes laminate families and mass budgets and cannot establish performance at a fixed design condition.
+
+\subhead{Uncertainty across hole geometries}
+For each target separately we took the largest absolute log error within each calibration geometry and used the 64th smallest of the 70 maxima for a nominal 90\% split-conformal interval. For the learned peak ratio, dividing and multiplying the prediction by 1.1093 gave bounds covering every design in 64 of 70 validation geometries. The corresponding fiber factor was 1.0305 with coverage in 63 geometries. These estimates concern the sampled membrane problem. Coverage for new loading regimes, shell models and physical coupons remains untested.
+
+\newpage
 \parttitle{Fixed-condition inverse screening}
 We fixed the hole radius at 10 mm and the added mass cap at 15\% for the thin laminate under uniaxial loading. For each of five seeds we projected 128 smooth random fields to symmetric 5 mm blocks outside the cutout. Each block accommodates up to two pairs per face. A second pair requires a surrounding first layer. A bounding rectangle around the opening gives a conservative mass allowance.
 

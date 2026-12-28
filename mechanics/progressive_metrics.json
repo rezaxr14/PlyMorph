@@ -14,6 +14,22 @@
       329
     ]
   },
+  "constant_ratio": {
+    "fiber": {
+      "mape_pct": 2.6186937461947477,
+      "spearman": 0.9927290923917805,
+      "top10_regret_pct": 0.0,
+      "interval_factor": 1.0683406397945983,
+      "geometry_coverage": 0.8714285714285714
+    },
+    "peak": {
+      "mape_pct": 4.867931117119231,
+      "spearman": 0.9687964604155576,
+      "top10_regret_pct": 0.0,
+      "interval_factor": 1.195380488152933,
+      "geometry_coverage": 0.8571428571428571
+    }
+  },
   "geometry": {
     "fiber": {
       "mape_pct": 6.3896382990596665,

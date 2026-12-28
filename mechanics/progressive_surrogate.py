@@ -31,7 +31,8 @@ def main():
         'stiffness_N_mm','mesh_mass_pct','angle')]+linear[j]['critical_xy_mm'] for j in i])
     predictions=[i[val],g[val],*y[val].T]
     header=['index','geometry','fiber_N','peak_N']
-    for name,x,offset in [('geometry',raw,np.ones((len(y),1))),
+    for name,x,offset in [('constant_ratio',np.zeros((len(y),1)),fe[:,0:1]),
+                          ('geometry',raw,np.ones((len(y),1))),
                           ('linear_residual',np.c_[raw,fe],fe[:,0:1])]:
         z=(x-x[train].mean(0))/x[train].std(0).clip(1e-8)
         kernel=np.exp(-cdist(z,z[train],'sqeuclidean')/(2*z.shape[1]))
@@ -54,7 +55,7 @@ def main():
             predictions.append(p)
             header.append(name+'_'+label+'_N')
     np.savetxt(folder/'progressive_holdout.csv',np.column_stack(predictions),
-        fmt=['%d','%d']+['%.8f']*6,delimiter=',',header=','.join(header),comments='')
+        fmt=['%d','%d']+['%.8f']*8,delimiter=',',header=','.join(header),comments='')
     report=json.dumps(out,indent=2,allow_nan=False)
     print(report)
     (folder/'progressive_metrics.json').write_text(report+'\n')

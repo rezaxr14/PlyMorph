@@ -1,0 +1,52 @@
+{
+  "revision": "aef60926a859317ef2965daa52d693208c32e367",
+  "matched": 117,
+  "total": 128,
+  "bytes": 10845868240,
+  "additional": {
+    "abaqus/bounded_v1/bounded/model.odb": {
+      "bytes": 594794724,
+      "sha256": "7318fd60edb9518e46d37e45b57010c216d1284a5410fadedb06ba8359bff1ee"
+    },
+    "abaqus/inverse_shell_v1/731/model.odb": {
+      "bytes": 297867832,
+      "sha256": "9c3c37b317762d9ddbfb0e8424c642f6a1a90164179c69ef6759d1c85899fa91"
+    },
+    "abaqus/inverse_shell_v1/732/model.odb": {
+      "bytes": 295019164,
+      "sha256": "b2b7c2c81825ca162ffefbfabdad272bbd83c859f88cf8e388521220ce5fa63d"
+    },
+    "abaqus/inverse_shell_v1/733/model.odb": {
+      "bytes": 294308920,
+      "sha256": "f33658dc5925a44d3fb164c693ef4c40b2dba2c62af7c9443c2b71e55ef36b11"
+    },
+    "abaqus/inverse_shell_v1/734/model.odb": {
+      "bytes": 295167084,
+      "sha256": "b8311a58bededeb6edc5ac9e746404034ca1c16533544dd2c45ea0908a9ca7fe"
+    },
+    "abaqus/inverse_shell_v1/735/model.odb": {
+      "bytes": 294844092,
+      "sha256": "853be4fec64d9f9e03ec41adecfb245ff30e67e65e2ce88fcd9c2e6bc30b5ea0"
+    },
+    "abaqus/mixed_v1/1650/model.odb": {
+      "bytes": 63646860,
+      "sha256": "4e436385a0d1729b8f48ee71fcdf11c52d52aa2c5dcd0d0b6c132f40f76be08d"
+    },
+    "abaqus/mixed_v1/1650_half/model.odb": {
+      "bytes": 56679136,
+      "sha256": "46bfe4dccfa3ece205bacaf398546a6755d0f3ef61209a4839bf0b13492393b8"
+    },
+    "abaqus/mixed_v1/3300/model.odb": {
+      "bytes": 124984540,
+      "sha256": "a78b62e9167ff88f497186e9cc21b57c09e04ffe6975cc2f593ad432a80b735c"
+    },
+    "abaqus/mixed_v1/4000/model.odb": {
+      "bytes": 150980952,
+      "sha256": "2796aad8ff3c80f73d5e4c01a37dd6988d28a76a6a9824232d7cdfbd93b3742c"
+    },
+    "abaqus/mixed_v1/6600/model.odb": {
+      "bytes": 216970764,
+      "sha256": "17bd272c42eb4c9b0c1151e62e3cc3fd8014b2149ea2ccf2b33385fd7e690fdd"
+    }
+  }
+}
