@@ -1,0 +1,49 @@
+{
+  "seed": 14027,
+  "groups_rows": {
+    "fit": [
+      213,
+      1084
+    ],
+    "calibration": [
+      70,
+      360
+    ],
+    "validation": [
+      70,
+      329
+    ]
+  },
+  "geometry": {
+    "fiber": {
+      "mape_pct": 6.3896382990596665,
+      "spearman": 0.9438643608596904,
+      "top10_regret_pct": 12.82751523614758,
+      "interval_factor": 1.2481044975428326,
+      "geometry_coverage": 0.8
+    },
+    "peak": {
+      "mape_pct": 5.85612631935037,
+      "spearman": 0.9477260933150918,
+      "top10_regret_pct": 0.0,
+      "interval_factor": 1.222465646856703,
+      "geometry_coverage": 0.8
+    }
+  },
+  "linear_residual": {
+    "fiber": {
+      "mape_pct": 0.8265657580442293,
+      "spearman": 0.9987710525074304,
+      "top10_regret_pct": 0.0,
+      "interval_factor": 1.0304879586227438,
+      "geometry_coverage": 0.9
+    },
+    "peak": {
+      "mape_pct": 2.2250022214984995,
+      "spearman": 0.9879160797687006,
+      "top10_regret_pct": 0.0,
+      "interval_factor": 1.1093405392041127,
+      "geometry_coverage": 0.9142857142857143
+    }
+  }
+}
