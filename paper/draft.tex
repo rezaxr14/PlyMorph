@@ -40,7 +40,7 @@ The principal comparisons retain the published transverse grip constraints. The 
 The reference plate measures $200\times50$ mm and has a central circular opening of radius 10 mm. The base laminate is $[0_2/45_2/{-45}_2]_s$ with 0.125 mm plies. We add balanced pairs on both faces. At the left edge both in-plane displacements vanish. At the right edge the axial displacement is prescribed and transverse displacement is zero. The archived S4R shell analyses constrain out-of-plane motion, use geometric nonlinearity and allow a gradual stiffness update.
 
 \subhead{Constitutive assumptions}
-We use $E_1=130$ GPa, $E_2=9$ GPa, $G_{12}=4.25$ GPa and $\nu_{12}=0.34$. Longitudinal strengths are 2330 MPa in tension and 1500 MPa in compression. The corresponding transverse strengths are 47 and 235 MPa. In-plane shear strength is 79 MPa. The longitudinal index is the larger of $\sigma_{11}/2330$ and $-\sigma_{11}/1500$ for stresses in MPa. The transverse criterion uses the three Puck-type branches implemented in the recovered material routine, with inclination parameters 0.35, 0.30 and 0.25. We use the positive magnitude of the compression strength in the compression branch. The branch transition requires further sensitivity analysis.
+We use $E_1=130$ GPa, $E_2=9$ GPa, $G_{12}=4.25$ GPa and $\nu_{12}=0.34$. Longitudinal strengths are 2330 MPa in tension and 1500 MPa in compression. The corresponding transverse strengths are 47 and 235 MPa. In-plane shear strength is 79 MPa. The longitudinal index is the larger of $\sigma_{11}/2330$ and $-\sigma_{11}/1500$ for stresses in MPa. The transverse criterion uses the three Puck-type branches implemented in the recovered material routine, with inclination parameters 0.35, 0.30 and 0.25. We use the positive magnitude of the compression strength in the compression branch. We examine the sensitivity to the compression branch transition below.
 
 \subhead{Event-driven membrane calculation}
 Bilinear quadrilaterals integrate stiffness at four Gauss points. Each ply orientation in an element shares four irreversible tension and compression flags for fiber and matrix failure. Fiber damage removes 99.9\% or 90\% of the corresponding modulus in tension or compression. Matrix damage removes 80\% in either sign. The retained shear fraction is the product of retained fractions for all activated modes.
@@ -53,6 +53,35 @@ We update all newly critical modes at the element centroid and restore equilibri
 
 \subhead{Response measures}
 First-ply onset is the first damage event anywhere on the plate. We report the highest reaction preceding the first decrease of at least 10\% from the running maximum. A run ending before that decrease provides no accepted peak. On a 256-element pilot, an 8,000-increment reference gave 27.080 kN versus 27.076 kN with event stepping. This comparison isolates stepping error on a coarse mesh.
+
+\newpage
+\parttitle{Numerical verification}
+\subhead{Elastic response}
+On a distorted four-element patch the largest absolute strain error under rigid motion and constant strain was $2.7\times10^{-15}$. Axial stiffness and axial resultants under free transverse contraction agreed with classical laminate theory within $1.5\times10^{-15}$ relative error for 8-, 12- and 16-ply examples.
+
+For a separate circular opening of radius 1 mm in the 12-ply laminate, the plate width was 25 diameters. Using the extensional compliance $s=A^{-1}$, we compared the largest centroid axial resultant divided by the gross nominal resultant with the infinite-plate estimate
+\[
+ K_t=1+\sqrt{2\left(\sqrt{s_{22}/s_{11}}+s_{12}/s_{11}\right)+s_{66}/s_{11}}.
+\]
+The analytical value was 2.9610. Graded meshes with 1,660, 6,560 and 14,820 elements per quadrant gave 2.8774, 2.9445 and 2.9572. This elastic check does not establish convergence of damage localization.
+
+\subhead{Compression and shear transition}
+With $p=0.30$, $q=0.25$ and shear strength $S=79$ MPa, the B/C transition at transverse stress $-Sq/p$ and shear stress $S\sqrt{1+2q}$ gives limiting indices 1.0000 and 1.1369. Setting $q(1+q)=p|Y_C|/(2S)$ gives $q=0.33439$ and removes the jump. Both versions reproduced the pure strengths and passed a positive scaling check on 1,000 random stress states. On the five shortlisted layouts this change left onset and peak loads unchanged to numerical precision. The final number of matrix compression flags for seed 731 fell from 296 to 288.
+
+\subhead{Resolution of first-ply onset}
+We fixed 20 random training designs before comparing the event solver with a uniform displacement grid over 3 mm. The reference takes the first grid point reaching failure. Because the undamaged response is linear, we could also locate that grid point by bisection on the stress field without advancing the damage state.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Intervals & 2,000 & 4,000 & 8,000 & 16,000 & 32,000\\
+\midrule
+Within 0.1\% & 11/20 & 15/20 & 20/20 & 20/20 & 20/20\\
+Max.\ error (\%) & 0.2946 & 0.1488 & 0.0744 & 0.0280 & 0.0218\\
+\bottomrule
+\end{tabular}
+\end{center}
+The original 2,000-step onset criterion failed. Finer grids resolved onset in this sample. This supplemental test does not measure the influence of damage updates on peak load.
 
 \newpage
 \parttitle{Reinforced benchmarks}
