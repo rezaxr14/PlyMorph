@@ -172,6 +172,11 @@ We sampled 64 noise fields per seed and reused each field across three guidance 
 
 Mean refined onset rose from 16.30 kN without guidance to 17.06 kN at scale one and 17.40 kN at scale two. The scale-two gain over unguided sampling ranged from 0.61 to 1.34 kN across the five seeds. The corresponding evolutionary mean was 17.06 kN. The flow results depend on the initial 2,500 solves and a single fitted model. Five sampling seeds measure variation in sampling only. The comparison does not establish a computational advantage or a gain in ultimate load.
 
+\subhead{Area-matched rectangular references}
+For each selected layout we matched the number of reinforced blocks, counting a second layer twice. We enumerated 885 layouts across eight distinct areas using centered rectangular envelopes with square cutout clearance, one angle channel per layer and an optional inset second layer. At each area we refined the rectangle with the highest screening onset. The maximum difference in refined added mass within a pair was 0.036 percentage points.
+
+Free-form onset exceeded the corresponding rectangular reference in 16 of 20 comparisons, with differences ranging from $-4.21\%$ to $+13.48\%$. Counts were four of five for NSGA-II and three, four and five of five at guidance scales zero, one and two. Several comparisons share a reference. These descriptive results concern the selected layouts and this restricted rectangle family. A comparison of progressive peaks requires separate histories for both members of each pair.
+
 \newpage
 \parttitle{Interpretation and limitations}
 Global stiffness is a weak diagnostic for the local damage process. Small changes in initial slope coexist with large differences in strength when damage localizes near idealized grip constraints. Fixed element counts also conceal changes in element aspect ratio and stress sampling. The first priority for validation is to separate boundary sensitivity from material softening without selecting a mesh for its agreement with the published peaks.
