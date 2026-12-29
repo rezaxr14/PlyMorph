@@ -1,0 +1,36 @@
+{
+  "source": {
+    "umat.for": "77b65222f3319cb33a8cbfdc285fd24a8aa8a433da1e48e760204976cda741fb",
+    "run_reinforced.cmd": "75ab2eafc9dda1f470ac68f9ff76b4922dec5d7314628ecafc51d1fdf5ad96e8",
+    "extract_progressive.py": "067a1ea7de4bbdea0181b55d79e75bbb854368a2ac6ccb55b0583d4171a6ca46"
+  },
+  "baseline": {
+    "deck": "8d03d98152fedc0ad465c33cf4e83dacf7eeb05c0c996688bbb9d4289951bc74",
+    "candidate": "533540dad54978ddf7023c779e99011c9b7036e48ec7b5af58e0bafd7c7e053f",
+    "elements": 5520,
+    "section_points": 258336
+  },
+  "cases": {
+    "s4r_half": {
+      "deck": "83fa8954e38045b02786f2131a1f6d764373f70b474d672af76dae730131d168",
+      "candidate": "533540dad54978ddf7023c779e99011c9b7036e48ec7b5af58e0bafd7c7e053f",
+      "elements": 5520,
+      "section_points": 258336,
+      "in_plane_points": 1
+    },
+    "s4_base": {
+      "deck": "da07793fd4556539f32f2be404e03127cf86763a3acda37a7c0d9d3ba5d6a60f",
+      "candidate": "533540dad54978ddf7023c779e99011c9b7036e48ec7b5af58e0bafd7c7e053f",
+      "elements": 5520,
+      "section_points": 1033344,
+      "in_plane_points": 4
+    },
+    "s4_half": {
+      "deck": "676fc80d5a94817bb2d63913f00fe2c4db045b8fb6675d70de50be0cd9632342",
+      "candidate": "533540dad54978ddf7023c779e99011c9b7036e48ec7b5af58e0bafd7c7e053f",
+      "elements": 5520,
+      "section_points": 1033344,
+      "in_plane_points": 4
+    }
+  }
+}

@@ -1,8 +1,9 @@
 param([Parameter(Mandatory=$true)][string]$Revision,[Parameter(Mandatory=$true)][string]$ManifestHash,
-      [ValidateSet('inverse','search')][string]$Study='inverse')
+      [ValidateSet('inverse','search','integration')][string]$Study='inverse')
 $ErrorActionPreference='Stop'
 if($Revision -notmatch '^[0-9a-f]{40}$'){throw 'Invalid revision'}
 if($Study -eq 'search' -and $PSScriptRoot -ne 'D:\plymorph-experiments\search_shell_v1'){throw 'Use the dedicated D drive search folder'}
+if($Study -eq 'integration' -and $PSScriptRoot -ne 'D:\plymorph-experiments\integration_shell_v1'){throw 'Use dedicated integration folder'}
 Set-Location $PSScriptRoot
 $project=Join-Path $env:USERPROFILE 'Desktop/plymorph/runs/aligned/full'
 $base="https://raw.githubusercontent.com/rezaxr14/PlyMorph/$Revision/mechanics/${Study}_results/shell"
@@ -22,6 +23,8 @@ foreach($f in $m.source.psobject.Properties){
 $names=@($m.cases.psobject.Properties.Name)
 if($Study -eq 'search'){
  if($names.Count -ne 28 -or ($names -notmatch '^(rect_(3[6-9]|4[0-3])|free_(73[1-5]|flow_73[1-5]_[012]))$')){throw 'Unexpected search cases'}
+}elseif($Study -eq 'integration'){
+ if($names.Count -ne 3 -or ($names -notmatch '^(s4r_half|s4_base|s4_half)$')){throw 'Unexpected integration cases'}
 }else{
  if($names.Count -ne 5 -or ($names -notmatch '^73[1-5]$')){throw 'Unexpected inverse cases'}
 }

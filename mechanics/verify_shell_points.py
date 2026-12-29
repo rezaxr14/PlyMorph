@@ -29,27 +29,35 @@ def expected_sections(lines):
         raise ValueError('Missing element')
     return expected
 
+def check_points(values,expected,nip):
+    seen={}
+    for v in values:
+        e=v.elementLabel
+        s=v.sectionPoint.number
+        ip=v.integrationPoint
+        if not 1<=ip<=nip or not 1<=s<=expected[e]: raise ValueError('Unexpected point')
+        bit=1<<((ip-1)*expected[e]+s-1)
+        if seen.get(e,0)&bit: raise ValueError('Duplicate point')
+        seen[e]=seen.get(e,0)|bit
+    if any(seen.get(e,0)!=(1<<(nip*n))-1 for e,n in expected.items()):
+        raise ValueError('Incomplete field output')
+    return nip*sum(expected.values())
+
 def run():
     from odbAccess import openOdb
     with open('model.inp') as f:
-        expected=expected_sections(f)
+        lines=f.readlines()
+        expected=expected_sections(lines)
+        kind,=[line.split('type=')[1].split(',')[0] for line in lines if line.startswith('*Element, type=')]
+        nip={'S4R':1,'S4':4}[kind]
     db=openOdb(path='model.odb',readOnly=True)
     try:
         rows=[]
         for frame in list(db.steps.values())[-1].frames:
             fields=frame.fieldOutputs
             key='SDV' if 'SDV' in fields else 'SDV1'
-            seen={}
-            for v in fields[key].values:
-                e=v.elementLabel
-                s=v.sectionPoint.number
-                if not 1<=s<=expected[e]: raise ValueError('Unexpected section')
-                bit=1<<(s-1)
-                if seen.get(e,0)&bit: raise ValueError('Duplicate point')
-                seen[e]=seen.get(e,0)|bit
-            if any(seen.get(e,0)!=(1<<n)-1 for e,n in expected.items()):
-                raise ValueError('Incomplete field output')
-            rows.append(dict(time=frame.frameValue,points=sum(expected.values())))
+            total=check_points(fields[key].values,expected,nip)
+            rows.append(dict(time=frame.frameValue,points=total))
         if len(rows)<2 or abs(rows[-1]['time']-1)>1e-6: raise ValueError('Partial step')
         with open('points.json','w') as f:
             json.dump(rows,f)
