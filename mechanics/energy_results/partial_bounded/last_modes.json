@@ -1,0 +1,69 @@
+{
+  "status": "JOB_STATUS_EXITED_WITH_ERROR", 
+  "errors": 0, 
+  "modes": [
+    {
+      "started": 1664, 
+      "min_ratio": {
+        "ip": 2, 
+        "section": 2, 
+        "value": 7.5553202629089355, 
+        "element": 298
+      }, 
+      "points": 609600, 
+      "mode": 1, 
+      "max_pending": {
+        "ip": 1, 
+        "section": 2, 
+        "value": 0.9956727623939514, 
+        "element": 348
+      }
+    }, 
+    {
+      "started": 0, 
+      "points": 609600, 
+      "mode": 2, 
+      "max_pending": {
+        "ip": 1, 
+        "section": 8, 
+        "value": 0.5273666381835938, 
+        "element": 3183
+      }
+    }, 
+    {
+      "started": 80944, 
+      "min_ratio": {
+        "ip": 4, 
+        "section": 8, 
+        "value": 1.1228113174438477, 
+        "element": 3150
+      }, 
+      "points": 609600, 
+      "mode": 3, 
+      "max_pending": {
+        "ip": 4, 
+        "section": 8, 
+        "value": 0.999829888343811, 
+        "element": 6270
+      }
+    }, 
+    {
+      "started": 9568, 
+      "min_ratio": {
+        "ip": 1, 
+        "section": 8, 
+        "value": 1.0455527305603027, 
+        "element": 3175
+      }, 
+      "points": 609600, 
+      "mode": 4, 
+      "max_pending": {
+        "ip": 2, 
+        "section": 8, 
+        "value": 0.9994422197341919, 
+        "element": 3696
+      }
+    }
+  ], 
+  "time": 0.530828595161438
+}

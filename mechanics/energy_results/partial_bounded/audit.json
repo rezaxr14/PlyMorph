@@ -1,0 +1,118 @@
+{
+  "status": "JOB_STATUS_EXITED_WITH_ERROR",
+  "errors": 0,
+  "modes": [
+    {
+      "started": 1664,
+      "min_ratio": {
+        "ip": 2,
+        "section": 2,
+        "value": 7.5553202629089355,
+        "element": 298,
+        "centroid_mm": [
+          1.1473896294962433,
+          13.147801578296676
+        ]
+      },
+      "points": 609600,
+      "mode": 1,
+      "max_pending": {
+        "ip": 1,
+        "section": 2,
+        "value": 0.9956727623939514,
+        "element": 348,
+        "centroid_mm": [
+          1.2133706231793535,
+          13.72595759886757
+        ]
+      }
+    },
+    {
+      "started": 0,
+      "points": 609600,
+      "mode": 2,
+      "max_pending": {
+        "ip": 1,
+        "section": 8,
+        "value": 0.5273666381835938,
+        "element": 3183,
+        "centroid_mm": [
+          -10.016297699657338,
+          2.4335086112145445
+        ]
+      }
+    },
+    {
+      "started": 80944,
+      "min_ratio": {
+        "ip": 4,
+        "section": 8,
+        "value": 1.1228113174438477,
+        "element": 3150,
+        "centroid_mm": [
+          98.5,
+          24.5
+        ]
+      },
+      "points": 609600,
+      "mode": 3,
+      "max_pending": {
+        "ip": 4,
+        "section": 8,
+        "value": 0.999829888343811,
+        "element": 6270,
+        "centroid_mm": [
+          -96.5,
+          19.5
+        ]
+      }
+    },
+    {
+      "started": 9568,
+      "min_ratio": {
+        "ip": 1,
+        "section": 8,
+        "value": 1.0455527305603027,
+        "element": 3175,
+        "centroid_mm": [
+          99.5,
+          24.5
+        ]
+      },
+      "points": 609600,
+      "mode": 4,
+      "max_pending": {
+        "ip": 2,
+        "section": 8,
+        "value": 0.9994422197341919,
+        "element": 3696,
+        "centroid_mm": [
+          -14.862916558583633,
+          11.857832835029706
+        ]
+      }
+    }
+  ],
+  "time": 0.530828595161438,
+  "source": "abaqus/bounded_v1/bounded/model.odb",
+  "sha256": "7318fd60edb9518e46d37e45b57010c216d1284a5410fadedb06ba8359bff1ee",
+  "terminal_mm": 1.592485785484314,
+  "terminal_N": 28608.865264892578,
+  "ultimate_N": null,
+  "critical_lengths": {
+    "tension": {
+      "pure_normal_mm": 2.2753396412168856,
+      "pure_shear_mm": 1.073225444640282,
+      "sampled_min_mm": 1.073225444640282,
+      "onset_normal_MPa": 0.0,
+      "onset_shear_MPa": 79.0
+    },
+    "compression": {
+      "pure_normal_mm": 0.16428445062937802,
+      "pure_shear_mm": 1.073225444640282,
+      "sampled_min_mm": 0.16428445062937802,
+      "onset_normal_MPa": -235.0,
+      "onset_shear_MPa": 4.8373548566320455e-15
+    }
+  }
+}
