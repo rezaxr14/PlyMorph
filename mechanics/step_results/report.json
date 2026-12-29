@@ -61,5 +61,26 @@
     "passed": true,
     "first_error_pct": -0.07441832049046582,
     "peak_error_pct": -0.07675830170168485
+  },
+  {
+    "index": 331,
+    "status": "drop",
+    "passed": true,
+    "first_error_pct": -0.04048055548496743,
+    "peak_error_pct": -0.059668094192755206
+  },
+  {
+    "index": 513,
+    "status": "drop",
+    "passed": true,
+    "first_error_pct": -0.018678443213249185,
+    "peak_error_pct": -0.02313164377736321
+  },
+  {
+    "index": 7946,
+    "status": "drop",
+    "passed": false,
+    "first_error_pct": -0.13062218849895224,
+    "peak_error_pct": -0.08094898344113144
   }
 ]

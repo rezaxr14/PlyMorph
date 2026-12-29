@@ -79,5 +79,32 @@
     "inside_interval": true,
     "raw_error_pct": -0.07441832049046582,
     "elastic_error_pct": -8.58202398035246e-12
+  },
+  {
+    "index": 331,
+    "grid_before_mm": 0.7425,
+    "grid_first_mm": 0.744,
+    "predicted_crossing_mm": 0.7436988246672398,
+    "inside_interval": true,
+    "raw_error_pct": -0.04048055548496743,
+    "elastic_error_pct": 2.220446049250313e-14
+  },
+  {
+    "index": 513,
+    "grid_before_mm": 0.507,
+    "grid_first_mm": 0.5085,
+    "predicted_crossing_mm": 0.5084050201162967,
+    "inside_interval": true,
+    "raw_error_pct": -0.018678443213249185,
+    "elastic_error_pct": -1.8685053504441385e-11
+  },
+  {
+    "index": 7946,
+    "grid_before_mm": 0.312,
+    "grid_first_mm": 0.3135,
+    "predicted_crossing_mm": 0.31309049943905276,
+    "inside_interval": true,
+    "raw_error_pct": -0.13062218849895224,
+    "elastic_error_pct": 1.7541523789077473e-12
   }
 ]
