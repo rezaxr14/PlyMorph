@@ -82,5 +82,61 @@
     "passed": false,
     "first_error_pct": -0.13062218849895224,
     "peak_error_pct": -0.08094898344113144
+  },
+  {
+    "index": 8479,
+    "status": "drop",
+    "passed": true,
+    "first_error_pct": -0.005288808473813411,
+    "peak_error_pct": -0.005991288918283377
+  },
+  {
+    "index": 13288,
+    "status": "drop",
+    "passed": false,
+    "first_error_pct": -0.13255450043768713,
+    "peak_error_pct": -0.10744365765542607
+  },
+  {
+    "index": 14828,
+    "status": "drop",
+    "passed": false,
+    "first_error_pct": -0.13496625349532776,
+    "peak_error_pct": -0.033802609162492114
+  },
+  {
+    "index": 9588,
+    "status": "drop",
+    "passed": false,
+    "first_error_pct": -0.14881636194926662,
+    "peak_error_pct": 0.00781472446274023
+  },
+  {
+    "index": 2962,
+    "status": "drop",
+    "passed": true,
+    "first_error_pct": -0.029063914663784995,
+    "peak_error_pct": -0.012319480363398583
+  },
+  {
+    "index": 10640,
+    "status": "drop",
+    "passed": true,
+    "first_error_pct": -0.009094259360853396,
+    "peak_error_pct": -0.024485416390007675
+  },
+  {
+    "index": 2536,
+    "status": "drop",
+    "passed": false,
+    "first_error_pct": -0.19491566804809013,
+    "peak_error_pct": -0.03857607667591134
+  },
+  {
+    "index": 13817,
+    "status": "drop",
+    "passed": true,
+    "first_error_pct": -0.01517137174535943,
+    "peak_error_pct": -0.07421184517434343
   }
 ]
