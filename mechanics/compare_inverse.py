@@ -23,6 +23,8 @@ def compare(case):
     points=read(case/'points.json')
     s=read(case/'summary.json')
     damage=s['damage_samples']
+    bulk=case/'bulk_counts.json'
+    if bulk.exists(): assert read(bulk)==damage
     assert len(points)==len(damage)==status['frames']
     assert all(p['points']==info['section_points'] and p['time']==d['time']
                for p,d in zip(points,damage))

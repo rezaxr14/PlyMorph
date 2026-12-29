@@ -18,6 +18,8 @@ def collect():
                 for name in ['verified_source.json','status.json','points.json',
                              'results/reaction.csv','results/summary.json']:
                     shutil.copyfile(src/name,candidate/(src/name).name)
+                if (src/'bulk_counts.json').exists():
+                    shutil.copyfile(src/'bulk_counts.json',candidate/'bulk_counts.json')
                 energy(candidate)
                 candidate.rename(dest)
             break
