@@ -4,6 +4,7 @@ PlyMorph studies how local composite reinforcement changes damage onset
 and strength around a hole. This checkout combines recovered Abaqus
 artifacts with newly implemented solvers and screening models.
 
+- [Independent review brief](docs/INDEPENDENT_REVIEW.md) summarizes results, gaps and review questions.
 - [Working paper PDF](paper/draft.pdf) and [LaTeX source](paper/draft.tex)
   present the current evidence. Compile with `tectonic paper/draft.tex`.
 - [Benchmark results and figures](paper/results.md) compare the four
