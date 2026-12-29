@@ -33,5 +33,33 @@
     "passed": false,
     "first_error_pct": -0.29346411298047936,
     "peak_error_pct": -0.11542730766350706
+  },
+  {
+    "index": 2482,
+    "status": "drop",
+    "passed": false,
+    "first_error_pct": -0.21493961967850028,
+    "peak_error_pct": -0.032495245314234644
+  },
+  {
+    "index": 2932,
+    "status": "drop",
+    "passed": false,
+    "first_error_pct": -0.29458299455228376,
+    "peak_error_pct": -0.17184113625592357
+  },
+  {
+    "index": 6470,
+    "status": "drop",
+    "passed": false,
+    "first_error_pct": -0.24901344011654114,
+    "peak_error_pct": -0.000560666087867645
+  },
+  {
+    "index": 58,
+    "status": "drop",
+    "passed": true,
+    "first_error_pct": -0.07441832049046582,
+    "peak_error_pct": -0.07675830170168485
   }
 ]

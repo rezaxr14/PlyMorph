@@ -195,9 +195,11 @@ Seed & Membrane & Shell & Difference & \multicolumn{2}{c}{Max.\ artificial / int
 \end{center}
 
 \begin{center}
-\includegraphics[width=.87\linewidth]{figures/shell_history.png}
+\includegraphics[width=.77\linewidth]{figures/shell_history.png}
 \end{center}
 \figcap{5}{Shell reaction histories and the ratio of artificial to internal energy for each verified design. Dots mark peak reactions. The signed difference uses the shell peak as denominator.}
+
+On these same five layouts, the frozen transformer with linear inputs had a mean absolute percentage error of 2.62\% against membrane peaks and 7.56\% against shell peaks. The direct transformer gave 8.31\% and 13.08\%, respectively. Both ensembles underestimated all five shell peaks. These layouts were absent from the training archive, but their shell results were available before fitting. This retrospective comparison cannot establish prospective accuracy.
 
 The integrated reaction work agreed with the external work history to within $10^{-5}$ of its maximum. This checks extraction consistency. The material routine updates stored energy without separately reporting all damage dissipation, so the difference between work and internal energy cannot be interpreted as fracture energy.
 

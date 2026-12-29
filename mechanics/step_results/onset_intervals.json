@@ -1,0 +1,83 @@
+[
+  {
+    "index": 15049,
+    "grid_before_mm": 1.0335,
+    "grid_first_mm": 1.035,
+    "predicted_crossing_mm": 1.0348445226129772,
+    "inside_interval": true,
+    "raw_error_pct": -0.015021969772632815,
+    "elastic_error_pct": -3.064215547965432e-12
+  },
+  {
+    "index": 6626,
+    "grid_before_mm": 0.558,
+    "grid_first_mm": 0.5595,
+    "predicted_crossing_mm": 0.5594211705644867,
+    "inside_interval": true,
+    "raw_error_pct": -0.014089264609218333,
+    "elastic_error_pct": 3.104183576851938e-11
+  },
+  {
+    "index": 11000,
+    "grid_before_mm": 0.654,
+    "grid_first_mm": 0.6555,
+    "predicted_crossing_mm": 0.6552851576276734,
+    "inside_interval": true,
+    "raw_error_pct": -0.032775342845914324,
+    "elastic_error_pct": -4.0745185003743245e-12
+  },
+  {
+    "index": 3202,
+    "grid_before_mm": 0.4875,
+    "grid_first_mm": 0.489,
+    "predicted_crossing_mm": 0.48889895002456557,
+    "inside_interval": true,
+    "raw_error_pct": -0.020664616665655444,
+    "elastic_error_pct": -1.2800871473928055e-11
+  },
+  {
+    "index": 15192,
+    "grid_before_mm": 0.336,
+    "grid_first_mm": 0.3375,
+    "predicted_crossing_mm": 0.3365095586187203,
+    "inside_interval": true,
+    "raw_error_pct": -0.29346411298047936,
+    "elastic_error_pct": -2.225997164373439e-11
+  },
+  {
+    "index": 2482,
+    "grid_before_mm": 0.657,
+    "grid_first_mm": 0.6585,
+    "predicted_crossing_mm": 0.6570846226045264,
+    "inside_interval": true,
+    "raw_error_pct": -0.21493961967850028,
+    "elastic_error_pct": -5.81756864903582e-12
+  },
+  {
+    "index": 2932,
+    "grid_before_mm": 0.4095,
+    "grid_first_mm": 0.411,
+    "predicted_crossing_mm": 0.4097892638924112,
+    "inside_interval": true,
+    "raw_error_pct": -0.29458299455228376,
+    "elastic_error_pct": -1.1213252548714081e-11
+  },
+  {
+    "index": 6470,
+    "grid_before_mm": 0.411,
+    "grid_first_mm": 0.4125,
+    "predicted_crossing_mm": 0.41147281955955445,
+    "inside_interval": true,
+    "raw_error_pct": -0.24901344011654114,
+    "elastic_error_pct": -1.13464793116691e-11
+  },
+  {
+    "index": 58,
+    "grid_before_mm": 0.402,
+    "grid_first_mm": 0.4035,
+    "predicted_crossing_mm": 0.40319972207683913,
+    "inside_interval": true,
+    "raw_error_pct": -0.07441832049046582,
+    "elastic_error_pct": -8.58202398035246e-12
+  }
+]
