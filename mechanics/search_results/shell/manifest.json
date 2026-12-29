@@ -1,0 +1,205 @@
+{
+  "cases": {
+    "rect_36": {
+      "blocks": 36,
+      "deck": "10e47bbd9e3a4a102d0cf0e8b803384c2efe53561521cdd148984a46cec4b52f",
+      "candidate": "58f2c13959d243ac7d55a3c535aed8e8da846225754ca6c834e356ed5ffeb826",
+      "elements": 5520,
+      "section_points": 248160
+    },
+    "free_731": {
+      "blocks": 36,
+      "deck": "c86ea88dc71434feedce3c08fcae8532cb09c408668eb56f1376711dbc3f4cd6",
+      "candidate": "a0778081d83dfe8f6e7937cd7ee2059b00a3e1500b062e16c994eb1b1f3d7b46",
+      "elements": 5520,
+      "section_points": 246528
+    },
+    "rect_42": {
+      "blocks": 42,
+      "deck": "431bb451ce8851735e78779da5285e3472ae9af33e38600fcc9ad9a06a2a41ca",
+      "candidate": "93261f859da5f3293d6d3e4bb64b10245f3282f7829fc6b89aaa5ad16d08004d",
+      "elements": 5520,
+      "section_points": 262800
+    },
+    "free_732": {
+      "blocks": 42,
+      "deck": "c2fac993020d0645320eadde1775b7354d777b72d1791d285f14c00095140f9f",
+      "candidate": "a1b39c27fd5c9d533b107b76e17f41f3b25f6c7957358604a01d02200d7b06dd",
+      "elements": 5520,
+      "section_points": 253152
+    },
+    "rect_40": {
+      "blocks": 40,
+      "deck": "8358bc0e6797d85568211151cd4fc140e960372d19b63dd2ceb12710ce7dbcfd",
+      "candidate": "fbca41cff5b6661a86bb88755e753605c9fcb97821705148131d9ce8991989e0",
+      "elements": 5520,
+      "section_points": 256752
+    },
+    "free_733": {
+      "blocks": 40,
+      "deck": "dfdf8c2c82f7c4c14e2aebeb597193981cb384c5eb126b908776e03f1f8cf361",
+      "candidate": "62d5933c72aabf6d07510c8656dc196ee29f06994d7ec4f68734882bda6e8caf",
+      "elements": 5520,
+      "section_points": 252192
+    },
+    "rect_41": {
+      "blocks": 41,
+      "deck": "bd2d67c64c130f751365c9ac38951c9f42774022f2b7897bac410436e894762a",
+      "candidate": "4e33184bafae5caf98423daa4bd35701880a19892d8caea30e38faef3ff883ac",
+      "elements": 5520,
+      "section_points": 252000
+    },
+    "free_734": {
+      "blocks": 41,
+      "deck": "d44ab3988032b5851b56e4470a28a7a6fa1b39a8978b45f54ce1e69050d1f407",
+      "candidate": "5f0d5384011565f46224ee512765de2b1e49677f52efe5947e6b8aba6938072e",
+      "elements": 5520,
+      "section_points": 253296
+    },
+    "free_735": {
+      "blocks": 41,
+      "deck": "724ba2b7a0c974833a99fafd5ba8d916a5effb00ef622ec4a2f52c60c4cd2878",
+      "candidate": "8a148dc40e71691b1ff17f7e2f6310e9f31046c9ec049176adc018d5a5ee9a71",
+      "elements": 5520,
+      "section_points": 252528
+    },
+    "free_flow_731_0": {
+      "blocks": 36,
+      "deck": "c90fcd043d9ab303e210d377d63f645a575e800ae119b2af5a43da11b3b6f42f",
+      "candidate": "115314268ef4e0c8d740350e8435cf5a30c255f575382fc23dafa18ace3d23d8",
+      "elements": 5520,
+      "section_points": 245760
+    },
+    "rect_38": {
+      "blocks": 38,
+      "deck": "91ce94c393300baa02175cfc7777e00497cf4b85d01c9294a0b73c4168361d83",
+      "candidate": "d155ab59fa498cc86b3ccf6d6462636bd028c5294c9916cba09e0747d40b1cb4",
+      "elements": 5520,
+      "section_points": 257088
+    },
+    "free_flow_732_0": {
+      "blocks": 38,
+      "deck": "1af02dbe706b8200d98fe694652bd5c11abb8309f3d59019711c70e8499c334e",
+      "candidate": "bc5f3473a305f26a874864750e02e8a7c40d1f0ac346f1fa4ffae5cae231697b",
+      "elements": 5520,
+      "section_points": 248064
+    },
+    "free_flow_733_0": {
+      "blocks": 40,
+      "deck": "53de25f6a6f79850b44b10284cd5d647a2abca9615d8d281256c2e9bce7822b7",
+      "candidate": "05eb4863789673b106407a65f4701ffd37942a87ff7302239fa90ffcae913619",
+      "elements": 5520,
+      "section_points": 250080
+    },
+    "free_flow_734_0": {
+      "blocks": 40,
+      "deck": "e48b574b443b587ee3eb02726a74b5dfb1a2015cd70bcbd0f58f163d382c53df",
+      "candidate": "120857be05a2a4faa64ac293d1d2700eb83d50db18bb1dc18e6b364e2e3daeb1",
+      "elements": 5520,
+      "section_points": 249600
+    },
+    "rect_37": {
+      "blocks": 37,
+      "deck": "cc602b3f5af2a42a7e28aca544ef7add01ee5e8174116741bedd30df6d9bf75b",
+      "candidate": "33fe151aa13df6c2a1301670ce257b93ff38442f2e68e2e6fc16e2ce4b84cdce",
+      "elements": 5520,
+      "section_points": 258960
+    },
+    "free_flow_735_0": {
+      "blocks": 37,
+      "deck": "d23f73e19f0f35bf922d51c4d09d19a41eb00e2ab5f3676610bef7bd892bc299",
+      "candidate": "83b5e540c47bedab17086a7d04b09438427e8a6986383d1fd2ef46042d5f07be",
+      "elements": 5520,
+      "section_points": 246000
+    },
+    "free_flow_731_1": {
+      "blocks": 38,
+      "deck": "dcf6392ac8e69738cf765cabf3f662b1779570fde67bc988b4852f3d5739b947",
+      "candidate": "03a4dc736e92f00c894e2677ec560c67135637529839d1db0c752958becaa685",
+      "elements": 5520,
+      "section_points": 247872
+    },
+    "free_flow_732_1": {
+      "blocks": 40,
+      "deck": "d6d654ebc901604ec0de4cd71d5f23dd8484e03d5a8e2744bfebdf27573d6126",
+      "candidate": "800829b2174d85beb8e267f0259ef4fc5966eef74451a876d8b79a1595d21cf1",
+      "elements": 5520,
+      "section_points": 251424
+    },
+    "free_flow_733_1": {
+      "blocks": 36,
+      "deck": "0aa5283cad58510ed2bc533c70f2b6fc0c44c4b2518a6e5381490e0982cabdc6",
+      "candidate": "a035a28127de2c2f1df324c46f89f513a3c10555dff0d439d12f8b67f3d8d68d",
+      "elements": 5520,
+      "section_points": 247632
+    },
+    "rect_39": {
+      "blocks": 39,
+      "deck": "ca8cf8e6da971b9bdbaa5dc7c9c420cb607313020a375a8d655f5b5ce558bff7",
+      "candidate": "bdeb6b88b267ac3be4e910f00fdec2c05390b9144339c4bfa7b26e9a2bee5abe",
+      "elements": 5520,
+      "section_points": 253824
+    },
+    "free_flow_734_1": {
+      "blocks": 39,
+      "deck": "48b43295dfbed60f95cc5aa7b762dfb43c5d8db80014b1873785cb8dba8b9aab",
+      "candidate": "ad3d6be0bd40480cf49bed89aa377a7d758d9baa719d1a592fe61cedba665880",
+      "elements": 5520,
+      "section_points": 248736
+    },
+    "free_flow_735_1": {
+      "blocks": 39,
+      "deck": "1dddbad13a5ec6251fca1dfc17dd3736c4411337687696688ed126cc3be3aa56",
+      "candidate": "a3c8a22e3ac8e5010e6dc87c18a12846effd79958b2896659d9fdb1b759bff62",
+      "elements": 5520,
+      "section_points": 248496
+    },
+    "free_flow_731_2": {
+      "blocks": 39,
+      "deck": "541afa58cd496d57562d13bcec73d51a72e3d0463c53611af6b2f1b17a1849f9",
+      "candidate": "63fb5a416414118de59dfb3e94a3224f10e9fc364372dfaffb4b045f243ba544",
+      "elements": 5520,
+      "section_points": 251616
+    },
+    "rect_43": {
+      "blocks": 43,
+      "deck": "e7afc2aac8c98ffaf9c5be81d4b291fa98cfdddef74ec84b0cc19e747555588b",
+      "candidate": "3889d2c8f7399b7e04daa9faa60f74e1e2cfdc614b96f45411db0b9db7b7711e",
+      "elements": 5520,
+      "section_points": 260928
+    },
+    "free_flow_732_2": {
+      "blocks": 43,
+      "deck": "fc8bb5495896d4116dafd4367e399d7570e058a7dfc2a4114cca47f884aeb72f",
+      "candidate": "eebbefdff2a5f1349e31e51b4435df0d31e6479b71b2d3e0c3e32e66750e5c10",
+      "elements": 5520,
+      "section_points": 255600
+    },
+    "free_flow_733_2": {
+      "blocks": 40,
+      "deck": "13d30a830ea65725e564635de5c772958d0c4d443ad018fdf38841a01785181c",
+      "candidate": "817bdff35d1f67b2ddce33ac1ad207fa653386932f631308a04723462203a8b3",
+      "elements": 5520,
+      "section_points": 250128
+    },
+    "free_flow_734_2": {
+      "blocks": 40,
+      "deck": "955f5abeeedc2e62ff184fc7b33a2f376713f3abe9e226ade66e346ee34a1919",
+      "candidate": "88a71840a045f42dbb4725fd3812c04ae13186af55320f1a573ceb94d8f6eef3",
+      "elements": 5520,
+      "section_points": 251568
+    },
+    "free_flow_735_2": {
+      "blocks": 43,
+      "deck": "a40eb46d307526c3f844e2796fcd7609220c3673639ab0d1b4f66024916999a7",
+      "candidate": "234225b0eb73e628e3b67689e3efc7b98c7c8c55420d44d98e87b51fb955ed92",
+      "elements": 5520,
+      "section_points": 256608
+    }
+  },
+  "source": {
+    "umat.for": "77b65222f3319cb33a8cbfdc285fd24a8aa8a433da1e48e760204976cda741fb",
+    "run_reinforced.cmd": "75ab2eafc9dda1f470ac68f9ff76b4922dec5d7314628ecafc51d1fdf5ad96e8",
+    "extract_progressive.py": "067a1ea7de4bbdea0181b55d79e75bbb854368a2ac6ccb55b0583d4171a6ca46"
+  }
+}
