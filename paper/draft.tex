@@ -178,6 +178,30 @@ For each selected layout we matched the number of reinforced blocks, counting a 
 Free-form onset exceeded the corresponding rectangular reference in 16 of 20 comparisons, with differences ranging from $-4.21\%$ to $+13.48\%$. Counts were four of five for NSGA-II and three, four and five of five at guidance scales zero, one and two. Several comparisons share a reference. These descriptive results concern the selected layouts and this restricted rectangle family. A comparison of progressive peaks requires separate histories for both members of each pair.
 
 \newpage
+\parttitle{Matched shell verification}
+We compared the selected membrane layouts with geometrically nonlinear S4R shell models using the same in-plane mesh and reinforcement counts. The table includes only cases with a verified 3 mm history, complete section output and a load drop of at least 10\%. Verification of the five-design set is ongoing.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Seed & Membrane & Shell & Difference & \multicolumn{2}{c}{Max.\ artificial / internal}\\
+& kN & kN & \% & Through peak (\%) & Overall (\%)\\
+\midrule
+\input{shell_rows.tex}
+\end{tabular}
+\end{center}
+
+\begin{center}
+\includegraphics[width=.87\linewidth]{figures/shell_history.png}
+\end{center}
+\figcap{5}{Shell reaction histories and the ratio of artificial to internal energy for each verified design. Dots mark peak reactions. The signed difference uses the shell peak as denominator.}
+
+The integrated reaction work agreed with the external work history to within $10^{-5}$ of its maximum. This checks extraction consistency. The material routine updates stored energy without separately reporting all damage dissipation, so the difference between work and internal energy cannot be interpreted as fracture energy.
+
+For seeds 731 and 733, artificial energy remained below 0.03\% of internal energy through peak but subsequently exceeded 12\%. We therefore treat the descending branches as provisional. The planned sensitivity check varies shell integration and maximum displacement increment independently for seed 731.
+
+\newpage
 \parttitle{Interpretation and limitations}
 Global stiffness is a weak diagnostic for the local damage process. Small changes in initial slope coexist with large differences in strength when damage localizes near idealized grip constraints. Fixed element counts also conceal changes in element aspect ratio and stress sampling. The first priority for validation is to separate boundary sensitivity from material softening without selecting a mesh for its agreement with the published peaks.
 
