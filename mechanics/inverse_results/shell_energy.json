@@ -36,5 +36,43 @@
       "external_Nmm": 73096.109375,
       "artificial_pct": 12.808290253680394
     }
+  },
+  {
+    "seed": 733,
+    "max_work_discrepancy_Nmm": 0.003913971042493358,
+    "max_abs_stabilization_Nmm": 0.0,
+    "max_through_peak_pct": 0.017268093135169853,
+    "peak": {
+      "displacement_mm": 1.8790048360824585,
+      "reaction_N": 40237.142517089844,
+      "artificial_Nmm": 6.55782413482666,
+      "internal_Nmm": 37976.5390625,
+      "external_Nmm": 40131.3671875,
+      "artificial_pct": 0.017268093135169853
+    },
+    "drop10": {
+      "displacement_mm": 1.9352548122406006,
+      "reaction_N": 35895.184509277344,
+      "artificial_Nmm": 713.4886474609375,
+      "internal_Nmm": 34831.03125,
+      "external_Nmm": 42321.10546875,
+      "artificial_pct": 2.0484281454082343
+    },
+    "maximum_ratio": {
+      "displacement_mm": 1.9915047883987427,
+      "reaction_N": 13531.07925415039,
+      "artificial_Nmm": 1855.7572021484375,
+      "internal_Nmm": 14819.255859375,
+      "external_Nmm": 43784.953125,
+      "artificial_pct": 12.52260720618062
+    },
+    "final": {
+      "displacement_mm": 3.0,
+      "reaction_N": 14676.145721435547,
+      "artificial_Nmm": 2428.166015625,
+      "internal_Nmm": 25865.10546875,
+      "external_Nmm": 58110.7890625,
+      "artificial_pct": 9.38780635771499
+    }
   }
 ]
