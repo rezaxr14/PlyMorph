@@ -175,7 +175,7 @@ Mean refined onset rose from 16.30 kN without guidance to 17.06 kN at scale one 
 \subhead{Area-matched rectangular references}
 For each selected layout we matched the number of reinforced blocks, counting a second layer twice. We enumerated 885 layouts across eight distinct areas using centered rectangular envelopes with square cutout clearance, one angle channel per layer and an optional inset second layer. At each area we refined the rectangle with the highest screening onset. The maximum difference in refined added mass within a pair was 0.036 percentage points.
 
-Free-form onset exceeded the corresponding rectangular reference in 16 of 20 comparisons, with differences ranging from $-4.21\%$ to $+13.48\%$. Counts were four of five for NSGA-II and three, four and five of five at guidance scales zero, one and two. Several comparisons share a reference. These descriptive results concern the selected layouts and this restricted rectangle family. A comparison of progressive peaks requires separate histories for both members of each pair.
+Free-form onset exceeded the corresponding rectangular reference in 16 of 20 comparisons, with differences ranging from $-4.21\%$ to $+13.48\%$. Counts were four of five for NSGA-II and three, four and five of five at guidance scales zero, one and two. Several comparisons share a reference. These descriptive results concern the selected layouts and this restricted rectangle family. We evaluated progressive peaks separately for both members of each pair.
 
 \newpage
 \parttitle{Matched shell verification}
@@ -200,6 +200,23 @@ Seed & Membrane & Shell & Difference & \multicolumn{2}{c}{Max.\ artificial / int
 The integrated reaction work agreed with the external work history to within $10^{-5}$ of its maximum. This checks extraction consistency. The material routine updates stored energy without separately reporting all damage dissipation, so the difference between work and internal energy cannot be interpreted as fracture energy.
 
 For all five designs, artificial energy remained below 0.03\% of internal energy through peak. Later maxima ranged from 8.52\% to 16.12\%. We therefore treat the descending branches as provisional. The planned sensitivity check varies shell integration and maximum displacement increment independently for seed 731.
+
+\newpage
+\parttitle{Progressive peaks at matched area}
+We ran the full-plane membrane damage model for all 20 selected layouts and eight distinct centered rectangular references. Each history reached a 10\% reaction drop. Both families were selected for first-ply onset on the screening mesh. The comparison therefore measures the peak loads of onset-selected designs. We did not optimize either family directly for peak load.
+
+\begin{center}
+\includegraphics[width=.95\linewidth]{figures/paired_peaks.png}
+\end{center}
+\figcap{6}{Percentage difference in simulated peak relative to the corresponding rectangle. Horizontal bars give the mean at each nominal area. Symbols are offset horizontally for readability.}
+
+Free-form designs had higher peaks in 15 of 20 comparisons. Five of eight area means were positive. Averaging the 20 percentage differences gave a gain of 3.50\%. Giving each area equal weight reduced this estimate to 1.92\%. Six designs shared the 40-block reference, where the average gain was 6.83\%.
+
+\subhead{Exploratory uncertainty}
+Resampling the eight area means with replacement 100,000 times gave a 95\% percentile interval from $-1.53\%$ to $+5.48\%$. A two-sided sign-flip calculation over all 256 sign assignments gave $p=0.359$. These calculations treat area groups as independent and the sign-flip test assumes symmetry under the null. The groups share training data and the same hole geometry, and their areas were determined by the selected designs. These assumptions limit interpretation. The evidence does not establish a general advantage for free-form reinforcement.
+
+\subhead{Effect of guidance}
+Mean peaks were 39.64, 41.40 and 42.42 kN at guidance scales zero, one and two, respectively. The corresponding mean added masses were 13.13\%, 13.21\% and 14.11\%. The evolutionary selections averaged 41.13 kN at 13.77\%. The higher mean mass at scale two complicates attribution of its higher peak to the layout alone.
 
 \newpage
 \parttitle{Interpretation and limitations}

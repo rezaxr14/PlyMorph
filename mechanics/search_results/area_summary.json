@@ -43,10 +43,10 @@
     {
       "blocks": 41,
       "planned": 2,
-      "matched": 0,
-      "rectangle_peak_N": null,
-      "higher_peak": 0,
-      "mean_gain_pct": null
+      "matched": 2,
+      "rectangle_peak_N": 37847.40651448438,
+      "higher_peak": 2,
+      "mean_gain_pct": 10.267771261436776
     },
     {
       "blocks": 42,
@@ -59,13 +59,17 @@
     {
       "blocks": 43,
       "planned": 2,
-      "matched": 0,
-      "rectangle_peak_N": null,
-      "higher_peak": 0,
-      "mean_gain_pct": null
+      "matched": 2,
+      "rectangle_peak_N": 42041.10534354957,
+      "higher_peak": 1,
+      "mean_gain_pct": 0.5767258343991721
     }
   ],
-  "matched": 16,
-  "reversed_from_refined_onset": [],
-  "complete_groups": 6
+  "matched": 20,
+  "reversed_from_refined_onset": [
+    "flow_735_2"
+  ],
+  "complete_groups": 8,
+  "equal_area_mean_gain_pct": 1.9220236866385514,
+  "pair_mean_gain_pct": 3.5014726116745596
 }

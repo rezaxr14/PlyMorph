@@ -5,5 +5,12 @@
     "passed": true,
     "first_error_pct": -0.015021969772632815,
     "peak_error_pct": -0.03135541888885651
+  },
+  {
+    "index": 6626,
+    "status": "drop",
+    "passed": true,
+    "first_error_pct": -0.014089264609218333,
+    "peak_error_pct": -0.1239502877619314
   }
 ]
