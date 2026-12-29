@@ -4,7 +4,7 @@ name,blocks,free_status,rect_status,free_peak_N,rect_peak_N,peak_gain_pct
 733,40,pending,pending,,,
 734,41,pending,pending,,,
 735,41,pending,pending,,,
-flow_731_0,36,pending,pending,,,
+flow_731_0,36,drop,pending,39911.78502243094,,
 flow_732_0,38,pending,pending,,,
 flow_733_0,40,pending,pending,,,
 flow_734_0,40,pending,pending,,,
