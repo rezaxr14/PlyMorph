@@ -29,10 +29,28 @@ function Confirm-ShellRun($Folder){
  foreach($file in 'runner.exit','solver.exit'){
   if(!(Test-Path "$Folder/$file") -or (Get-Content "$Folder/$file" -Raw).Trim() -ne '0'){throw "Check $Folder/$file"}
  }
- if(!(Select-String -Path "$Folder/model.sta" -SimpleMatch 'COMPLETED SUCCESSFULLY' -Quiet)){throw 'Incomplete analysis'}
+ if(!(Select-String -Path "$Folder/model.sta" -Pattern '^\s*THE ANALYSIS HAS COMPLETED SUCCESSFULLY\s*$' -Quiet)){throw 'Incomplete analysis'}
  if(!(Test-Path "$Folder/results/reaction.csv")){throw 'Missing reaction history'}
  $summary=Get-Content "$Folder/results/summary.json" -Raw | ConvertFrom-Json
- if([Math]::Abs($summary.last_displacement_mm-3.0) -gt 1e-5){throw 'Partial history'}
+ $rows=@(Import-Csv "$Folder/results/reaction.csv")
+ if($rows.Count -lt 2 -or $rows.Count -ne $summary.history_points){throw 'Incorrect history length'}
+ $time=-1.0
+ $peak=0.0
+ foreach($row in $rows){
+  foreach($field in 'step_time','displacement_mm','reaction_N'){
+   if([string]::IsNullOrWhiteSpace($row.$field)){throw 'Missing field'}
+   $value=[double]$row.$field
+   if([double]::IsNaN($value) -or [double]::IsInfinity($value)){throw 'Invalid field'}
+  }
+  if([double]$row.step_time -le $time){throw 'Nonmonotone time'}
+  $time=[double]$row.step_time
+  $peak=[Math]::Max($peak,[double]$row.reaction_N)
+ }
+ if([double]$rows[0].step_time -ne 0 -or $time -ne 1 -or
+    [Math]::Abs([double]$rows[-1].displacement_mm-3.0) -gt 1e-5 -or
+    [Math]::Abs([double]$summary.last_displacement_mm-3.0) -gt 1e-5){throw 'Partial history'}
+ if($peak -le 0 -or [Math]::Abs($peak-[double]$summary.peak_reaction_N) -gt 0.01 -or
+    [Math]::Abs([double]$rows[-1].reaction_N-[double]$summary.last_reaction_N) -gt 0.01){throw 'History mismatch'}
 }
 foreach($seed in $names){Get-CheckedDeckFile "$seed.inp" $m.cases."$seed".deck}
 foreach($seed in $names){
