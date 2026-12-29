@@ -1,0 +1,40 @@
+{
+  "direct": {
+    "checkpoints": {
+      "direct_14027.pt": "8282d80b94c29745754c8bbd5a7729140097433ea78549ba7e10d6b7fe5c8ebc",
+      "direct_14028.pt": "8693e62b8eb3b2ab738c7a12bd0a0fba8919f1a094874c36a6a03d713398f822",
+      "direct_14029.pt": "2f73acf17254aa716a361bb2d5a97f179daf04b3ed3407faf21aafdaea5f4839"
+    },
+    "fiber": {
+      "mape_pct": 3.113440530428715,
+      "spearman": 0.9880667075529557,
+      "interval_factor": 1.1092836574320404,
+      "geometry_coverage": 0.8285714285714286
+    },
+    "peak": {
+      "mape_pct": 3.3804909734513755,
+      "spearman": 0.9793083926970797,
+      "interval_factor": 1.1455676161773176,
+      "geometry_coverage": 0.9
+    }
+  },
+  "residual": {
+    "checkpoints": {
+      "residual_14027.pt": "d5d3cf03ea09d2b3f6d444bd204cf649acae8cfa7483d6d95ac7ea8853240015",
+      "residual_14028.pt": "7ce214536f9a9f07c42f4740f803fbef07e6a611b89e99a7489dd3223306eb91",
+      "residual_14029.pt": "ae7808722fa25003e9d1218ccabd347c0c496e008bb23c0f65a6b823d80f016a"
+    },
+    "fiber": {
+      "mape_pct": 0.6068245550217637,
+      "spearman": 0.999331441780845,
+      "interval_factor": 1.0271443773604532,
+      "geometry_coverage": 0.9285714285714286
+    },
+    "peak": {
+      "mape_pct": 1.7711819102611461,
+      "spearman": 0.9899038947559966,
+      "interval_factor": 1.1151335224858359,
+      "geometry_coverage": 0.8857142857142857
+    }
+  }
+}
