@@ -1,0 +1,38 @@
+{
+  "seed": 14027,
+  "steps": 2000,
+  "limit_mm": 3.0,
+  "first_tolerance_pct": 0.1,
+  "peak_tolerance_pct": 1.0,
+  "cases": [
+    15049,
+    6626,
+    11000,
+    3202,
+    15192,
+    2482,
+    2932,
+    6470,
+    58,
+    331,
+    513,
+    7946,
+    8479,
+    13288,
+    14828,
+    9588,
+    2962,
+    10640,
+    2536,
+    13817
+  ],
+  "hashes": {
+    "progressive.py": "f8d10dc9aac34ca76e1510eb63e0bc9c9e56b7239862b469f9f9050c7f330949",
+    "integrated.py": "239b5e5926b0d30f3498d1318b7414dd7ab9a515bda47927b2f5437493dc9b7c",
+    "membrane.py": "bc3ea6f1d423cd9308e42607bcc39cb49ac6f3383e03e7e5af0b3abc20441583",
+    "design.py": "8089f79162c547c47d8125952eb0c46c4919feb13d5639eb023dd5e2933d9210",
+    "event_pilot.py": "9a10ece4f357fb20143bb46dfa1a653506587e3f0479f4be41ee6fab67aff4f7",
+    "progressive_labels.csv": "1b86bbe6f7275f5e16cb380101248e817e68e4b77eb93c2ecfab884631bf6c6b",
+    "step_reference.py": "79ff1b757de2a22c15066841c16f139a3ce53a6a11ac3989498d006f34444c24"
+  }
+}
