@@ -160,6 +160,19 @@ The ensemble ranked each pool by predicted first-ply onset. We evaluated the top
 Mesh refinement reduced the five selected onsets by 1.7--3.5\%. Full-plane progressive simulations on the screening meshes gave peaks from 38.91 to 42.81 kN, with the highest value for seed 731. Because we evaluated progressive response only for the selected maps, we cannot infer the highest ultimate strength in each pool.
 
 \newpage
+\parttitle{Guidance and mesh refinement}
+We ran five NSGA-II searches with 500 linear evaluations each on the fixed circular opening. The objectives were to increase first-ply and linear fiber onset loads and reduce added mass. The 2,500 distinct feasible layouts formed the training population for a conditional rectified flow model. We ranked layouts by first-ply onset and trained a three-block transformer for 40 epochs to predict velocities along straight paths from Gaussian noise to standardized reinforcement counts.
+
+We sampled 64 noise fields per seed and reused each field across three guidance scales. Scale zero used the unconditional velocity. Scale one used the velocity conditioned on rank fraction 0.98. Scale two extrapolated by the same difference again. After projection, all 960 evaluations met the 15\% mesh mass cap. They represented 959 distinct layouts, all absent from the training population.
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{figures/search.png}
+\end{center}
+\figcap{4}{Each dot represents the design with the highest screening onset in one trial. The right panel evaluates the same designs after refinement. Lines connect paired flow trials and orange bars mark means. The evolutionary searches provided the training population and had a different evaluation budget.}
+
+Mean refined onset rose from 16.30 kN without guidance to 17.06 kN at scale one and 17.40 kN at scale two. The scale-two gain over unguided sampling ranged from 0.61 to 1.34 kN across the five seeds. The corresponding evolutionary mean was 17.06 kN. The flow results depend on the initial 2,500 solves and a single fitted model. Five sampling seeds measure variation in sampling only. The comparison does not establish a computational advantage or a gain in ultimate load.
+
+\newpage
 \parttitle{Interpretation and limitations}
 Global stiffness is a weak diagnostic for the local damage process. Small changes in initial slope coexist with large differences in strength when damage localizes near idealized grip constraints. Fixed element counts also conceal changes in element aspect ratio and stress sampling. The first priority for validation is to separate boundary sensitivity from material softening without selecting a mesh for its agreement with the published peaks.
 
