@@ -60,6 +60,9 @@ def main():
             writer.writerows(rows)
     with path.open() as f:
         assert list(csv.DictReader(f))==[{k:str(v) if v is not None else '' for k,v in r.items()} for r in rows]
+    if '--collect' in sys.argv:
+        from area_summary import write_summary
+        write_summary()
     print('Matched peaks',sum(r['peak_gain_pct'] is not None for r in rows),'of',len(rows))
 
 if __name__=='__main__': main()
