@@ -6,7 +6,7 @@
 - [Public simulation and model archive](https://huggingface.co/datasets/Reza-Nadimi/polymorph) · [Frozen solver database inventory](https://huggingface.co/datasets/Reza-Nadimi/polymorph/tree/aef60926a859317ef2965daa52d693208c32e367)
 - Base study as cited in the draft — Kaya and Sonmez (2025), *Optimum local reinforcements for maximum strength of composite plates with a cutout*, [DOI 10.1007/s00158-025-04041-8](https://doi.org/10.1007/s00158-025-04041-8). Source verification for the final manuscript remains open.
 
-This file contains the main evidence and decisions even if repository access changes. All paths below are relative to the frozen Git revision. This is a review brief, not a request to execute code or access a private server.
+This file contains the main evidence and decisions even if repository access changes. Paths refer to the frozen Git revision except for the subsequent coupon update, which accompanies this file. This is a review brief, not a request to execute code or access a private server.
 
 ## 1. What we want to learn
 
@@ -77,6 +77,19 @@ A roughly 4,000-element screen is defensible for cost control. Neither 4,000 nor
 - The frozen 20-design sample used seed 14027 and only training cases with an accepted event peak. All 20 full 2,000-step calculations reached the 10% drop. All 20 peak differences were below 1%, worst 0.172%. Only 11 of 20 first-ply errors met 0.1%. The original combined gate failed. For every design, the elastic event lay within the grid interval containing first damage. Supplementary onset-only bisection gave 15/20 within tolerance at 4,000 intervals and 20/20 at 8,000, 16,000 and 32,000. Worst errors were 0.149%, 0.0744%, 0.0280% and 0.0218%. No full 8,000-step sweep of these 20 designs is claimed.
 
 Evidence — mechanics/elastic_checks.json, puck_transition.json, puck_results/, step_results/plan.json, report.json, onset_intervals.json and onset_refinement.json under their respective mechanics directories.
+
+### Subsequent coupon update — unreinforced specimens
+
+The first direct refinement study used full-plane circular-hole meshes with 1,600 and 6,400 Q4 elements. Doubling each mesh direction also refines the polygonal approximation to the hole. Both specimens used restrained grips and instantaneous membrane degradation. Experimental and published numerical targets below follow the handoff Table A4 transcription. The loads in each cell are first-ply onset / progressive peak, in kN.
+
+| Base | Experiment | Paper model | 1,600 elements | 6,400 elements | Refined vs experiment |
+|---|---:|---:|---:|---:|---:|
+| 12 plies | 10.01 / 22.79 | 11.33 / 21.44 | 12.05 / 26.09 | 10.96 / 22.22 | +9.44% / −2.52% |
+| 24 plies | 23.70 / 42.78 | 22.65 / 43.02 | 24.10 / 52.18 | 21.91 / 44.43 | −7.55% / +3.86% |
+
+**Both mesh criteria failed.** Relative to the refined values the coarse onset was 10.00% higher and peak was 17.44% higher. Closeness to the experimental values at the finer resolution cannot certify convergence. The 24-ply specimen doubles the orientation counts, so its reactions double exactly at the same displacement in this model. These two runs are a scaling check and do not demonstrate independent thickness physics. The thin refined case first triggered matrix failure near the hole at 0.589 mm, reached fiber onset at 20.33 kN and peaked at 1.247 mm. A single run per case took about 13 s and 70 s at the two resolutions, respectively, in concurrent CPU runs. This is not a formal runtime benchmark. No material parameters were retuned.
+
+Evidence in the updated repository — mechanics/coupon_refinement.py, mechanics/check_coupons.py and mechanics/coupon_results/audit.json. A further 25,600-element check was launched. Its outcomes are excluded from this table until audited.
 
 ### Five matched shell checks on new designs
 

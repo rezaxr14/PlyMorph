@@ -65,6 +65,8 @@ For a separate circular opening of radius 1 mm in the 12-ply laminate, the plate
 \]
 The analytical value was 2.9610. Graded meshes with 1,660, 6,560 and 14,820 elements per quadrant gave 2.8774, 2.9445 and 2.9572. This elastic check does not establish convergence of damage localization.
 
+For the unreinforced 20 mm opening, doubling the mesh resolution from 1,600 to 6,400 elements reduced the thin peak from 26.09 to 22.22 kN and the thick peak from 52.18 to 44.43 kN. Relative to the finer mesh, onset and peak differences were 10.00\% and 17.44\%. Both exceed our convergence thresholds. Doubling every ply count doubles reactions in this membrane model.
+
 \subhead{Compression and shear transition}
 With $p=0.30$, $q=0.25$ and shear strength $S=79$ MPa, the B/C transition at transverse stress $-Sq/p$ and shear stress $S\sqrt{1+2q}$ gives limiting indices 1.0000 and 1.1369. Setting $q(1+q)=p|Y_C|/(2S)$ gives $q=0.33439$ and removes the jump. Both versions reproduced the pure strengths and passed a positive scaling check on 1,000 random stress states. On the five shortlisted layouts this change left onset and peak loads unchanged to numerical precision. The final number of matrix compression flags for seed 731 fell from 296 to 288.
 

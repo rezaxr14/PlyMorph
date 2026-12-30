@@ -1,4 +1,4 @@
-"""Unreinforced Schlaepfer-Kress coupons. Equal spacing in parameter space at two resolutions."""
+"""Unreinforced Schlaepfer-Kress coupons. Equal spacing in parameter space at successive resolutions."""
 from integrated import IntegratedCoupon,np,json,Path
 from membrane import solve,gradients
 from time import perf_counter
@@ -8,7 +8,7 @@ import sys
 out=Path(__file__).parent/'coupon_results'
 
 def coupon(level,plies):
-    assert level in (1,2) and plies in (12,24)
+    assert level in (1,2,4) and plies in (12,24)
     m=10*level
     t=np.linspace(0,25,m+1)
     theta=np.linspace(0,np.pi/2,2*m+1)
@@ -59,6 +59,8 @@ def run(job):
 if __name__=='__main__':
     out.mkdir(exist_ok=True)
     jobs=[(level,plies) for level in (1,2) for plies in (12,24)]
+    if '--fine' in sys.argv:
+        jobs=[(4,12),(4,24)]
     if '--run' in sys.argv:
         with ProcessPoolExecutor(2) as pool:
             for result in pool.map(run,jobs): print(result,flush=True)
