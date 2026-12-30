@@ -80,16 +80,16 @@ Evidence — mechanics/elastic_checks.json, puck_transition.json, puck_results/,
 
 ### Subsequent coupon update — unreinforced specimens
 
-The first direct refinement study used full-plane circular-hole meshes with 1,600 and 6,400 Q4 elements. Doubling each mesh direction also refines the polygonal approximation to the hole. Both specimens used restrained grips and instantaneous membrane degradation. Experimental and published numerical targets below follow the handoff Table A4 transcription. The loads in each cell are first-ply onset / progressive peak, in kN.
+The first direct refinement study used full-plane circular-hole meshes with 1,600, 6,400 and 25,600 Q4 elements. Doubling each mesh direction also refines the polygonal approximation to the hole. Both specimens used restrained grips and instantaneous membrane degradation. Experimental and published numerical targets below follow the handoff Table A4 transcription. The loads in each cell are first-ply onset / progressive peak, in kN.
 
-| Base | Experiment | Paper model | 1,600 elements | 6,400 elements | Refined vs experiment |
-|---|---:|---:|---:|---:|---:|
-| 12 plies | 10.01 / 22.79 | 11.33 / 21.44 | 12.05 / 26.09 | 10.96 / 22.22 | +9.44% / −2.52% |
-| 24 plies | 23.70 / 42.78 | 22.65 / 43.02 | 24.10 / 52.18 | 21.91 / 44.43 | −7.55% / +3.86% |
+| Base | Experiment | Paper model | 1,600 elements | 6,400 elements | 25,600 elements | Finest vs experiment |
+|---|---:|---:|---:|---:|---:|---:|
+| 12 plies | 10.01 / 22.79 | 11.33 / 21.44 | 12.05 / 26.09 | 10.96 / 22.22 | 10.43 / 19.99 | +4.16% / −12.29% |
+| 24 plies | 23.70 / 42.78 | 22.65 / 43.02 | 24.10 / 52.18 | 21.91 / 44.43 | 20.85 / 39.98 | −12.01% / −6.54% |
 
-**Both mesh criteria failed.** Relative to the refined values the coarse onset was 10.00% higher and peak was 17.44% higher. Closeness to the experimental values at the finer resolution cannot certify convergence. The 24-ply specimen doubles the orientation counts, so its reactions double exactly at the same displacement in this model. These two runs are a scaling check and do not demonstrate independent thickness physics. The thin refined case first triggered matrix failure near the hole at 0.589 mm, reached fiber onset at 20.33 kN and peaked at 1.247 mm. A single run per case took about 13 s and 70 s at the two resolutions, respectively, in concurrent CPU runs. This is not a formal runtime benchmark. No material parameters were retuned.
+**Both mesh criteria failed.** Using the finer value as denominator, the first refinement gave 10.00% onset and 17.44% peak differences. The second gave 5.07% and 11.14%. The 6,400-element mesh happened to give closer peaks to these experiments than the 25,600-element mesh. Choosing it by agreement would conceal discretization sensitivity. The 24-ply specimen doubles the orientation counts, so its reactions double exactly at the same displacement in this model. These two runs are a scaling check and do not demonstrate independent thickness physics. The thin 6,400-element case first triggered matrix failure near the hole at 0.589 mm, reached fiber onset at 20.33 kN and peaked at 1.247 mm. A single run per case took about 13 s, 70 s and 653 s at the three resolutions, respectively, in concurrent CPU runs. This is not a formal runtime benchmark. No material parameters were retuned.
 
-Evidence in the updated repository — mechanics/coupon_refinement.py, mechanics/check_coupons.py and mechanics/coupon_results/audit.json. A further 25,600-element check was launched. Its outcomes are excluded from this table until audited.
+Evidence in the updated repository — mechanics/coupon_refinement.py, mechanics/check_coupons.py and mechanics/coupon_results/audit.json. All six histories passed the numerical history checks and reached a 10% reaction drop. No convergence claim is made.
 
 ### Five matched shell checks on new designs
 
