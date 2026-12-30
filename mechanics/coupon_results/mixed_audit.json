@@ -1,0 +1,65 @@
+{
+  "mixed_1_0.0025": {
+    "status": "iteration_limit",
+    "accepted_points": 36,
+    "last_mm": 0.7341446922577406,
+    "last_kN": 13.666524094233578,
+    "max_updates": 17,
+    "rejected_mm": 0.7366428789255931
+  },
+  "mixed_1_0.0025_iter500": {
+    "status": "inadmissible_trial",
+    "accepted_points": 69,
+    "last_mm": 0.8165848522968746,
+    "last_kN": 15.186716888341602,
+    "max_updates": 279,
+    "shared_points": 36,
+    "extra_points": 33,
+    "updates_at_old_limit": 175,
+    "ratio": 0.9991716507692122,
+    "mode": 2,
+    "cell": 1217,
+    "rejected_mm": 0.8190830389647271
+  },
+  "mixed_1_0.005": {
+    "status": "iteration_limit",
+    "accepted_points": 18,
+    "last_mm": 0.731646505589888,
+    "last_kN": 13.62052396635575,
+    "max_updates": 17,
+    "rejected_mm": 0.7366428789255931
+  },
+  "mixed_1_0.005_iter500": {
+    "status": "inadmissible_trial",
+    "accepted_points": 35,
+    "last_mm": 0.8165848522968746,
+    "last_kN": 15.186710024248198,
+    "max_updates": 278,
+    "shared_points": 18,
+    "extra_points": 17,
+    "updates_at_old_limit": 202,
+    "ratio": 0.9989048069285142,
+    "mode": 2,
+    "cell": 1217,
+    "rejected_mm": 0.8215812256325796
+  },
+  "mixed_1_0.01": {
+    "status": "inadmissible_trial",
+    "accepted_points": 18,
+    "last_mm": 0.8162249440481162,
+    "last_kN": 15.180034458315946,
+    "max_updates": 99,
+    "ratio": 0.9987810558088404,
+    "mode": 2,
+    "cell": 1217,
+    "rejected_mm": 0.82619651964607
+  },
+  "mixed_2_0.01": {
+    "status": "iteration_limit",
+    "accepted_points": 83,
+    "last_mm": 1.4059253248623675,
+    "last_kN": 25.75914953570568,
+    "max_updates": 85,
+    "rejected_mm": 1.415888291581978
+  }
+}
