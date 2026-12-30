@@ -179,6 +179,21 @@ The mixed-law initiation ratio must exceed one. The 1,650-, 3,300-, 4,000- and 6
 
 The current pure-mode length limits are 2.275 mm for matrix tension, 1.073 mm for shear and 0.164 mm for matrix compression. One millimeter does not ensure admissibility in all directions. The bounded run's smallest stored compression ratio was 1.046 at a grip corner. This is an accepted state. The exact rejected trial and root cause require the server message log. Do not silently clip the ratio, inflate toughness or substitute mesh area for Abaqus characteristic length. See mechanics/energy_results/partial_bounded/, partial_1650_half/ and check_bounded.py.
 
+### Independent mixed-energy coupon pilot
+
+We implemented the constitutive equations of mechanics/mixed.for in mechanics/mixed_coupon.py for the unreinforced thin coupon. This uses undamaged effective stress, the maximum damage across signs in each family and multiplicative shear retention. Each displacement step iterates a secant equilibrium from the last committed damage state until the largest absolute damage update is at most 1e-7. The solver evaluates damage at centroids with square root of cell area as an explicit membrane length convention. Abaqus supplies its own characteristic length. We checked elastic onset against the archived coupon at each resolution. Because the constitutive response, integration of loading steps and treatment of signs change together, differences from the instantaneous baseline cannot be attributed to fracture energy alone.
+
+| Cells | Maximum step mm | Iteration cap | Rejected trial mm | Reason |
+|---|---:|---:|---:|---|
+| 1,600 | 0.0100 | 100 | 0.8262 | Initiation ratio 0.99878 |
+| 1,600 | 0.0050 | 100 | 0.7366 | Iteration limit |
+| 1,600 | 0.0025 | 100 | 0.7366 | Iteration limit |
+| 1,600 | 0.0050 | 500 | 0.8216 | Initiation ratio 0.99890 |
+| 1,600 | 0.0025 | 500 | 0.8191 | Initiation ratio 0.99917 |
+| 6,400 | 0.0100 | 100 | 1.4159 | Iteration limit |
+
+The three coarse energy rejections involve four sites each. The minimum ratio occurred at the same +45 degree site near (2.16, -10.56) mm. Shear dominated the positive transverse branch. At the smallest step the critical length was 1.16719 mm versus a cell length of 1.16816 mm. The excess is small and sensitive to the choice of length and proxy toughness. Step refinement alone did not clear the rejection. This result cannot identify the cause of the separate Abaqus failures. The middle mesh reached the iteration cap with a damage change of 2.97e-6. The larger-cap middle run and fine pilot remain pending. No terminal force is accepted as a peak. See mechanics/coupon_results/mixed_*.json and mechanics/test_mixed_coupon.py.
+
 ## 5. Dataset and surrogate evidence
 
 Designs use 36 by 20 cells, 2.5 mm pitch over 90 by 50 mm, with five balanced angle channels at 0, 15, 30, 45 and 60 degrees. The fixed-circle search projects to symmetric 5 mm blocks, at most two pairs per face, with a supported second layer and conservative cutout clearance. This does not prove continuous-area feasibility, ply-drop compliance or manufacturability.
