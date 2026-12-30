@@ -101,6 +101,15 @@ The first direct refinement study used full-plane circular-hole meshes with 1,60
 
 Sharing alone changed the peak by +1.43% but substantially shifted the displacement at peak. Switching the trigger to averaged stress with shared flags changed the peak by +21.71% relative to the any-child case. This is one diagnostic comparison. The two effects interact, and a mesh-defined averaging region is not an independently identified physical length. Do not substitute this variant for the baseline without independent evidence.
 
+**Second fixed-region refinement.** We retained the same 1,600 parent regions and original polygon while increasing the number of child elements per region from four to sixteen. Parent areas were checked after each split. The table compares 6,400 and 25,600 nested elements using the finer result as denominator.
+
+| Trigger | Fine onset kN | Fine peak kN | Onset change | Peak change | Peak displacement change |
+|---|---:|---:|---:|---:|---:|
+| Any child | 10.368 | 21.701 | 5.71% | 3.89% | 13.37% |
+| Mean parent stress | 12.008 | 25.214 | 0.039% | 8.83% | 15.95% |
+
+Averaging stabilized onset but did not stabilize peak. On the union of saved event displacements the first post-update force difference exceeding 5% of the fine peak occurred at 1.083 mm for any child and 1.447 mm for mean stress. Work to the shorter trajectory endpoint differed by less than 1% in each pair, despite much larger differences in peak displacement. This comparison ends at the first major drop of the shorter history. It is not a post-peak energy balance. Both diagnostic rules still fail the 2% peak target. See mechanics/check_shared.py and mechanics/coupon_results/shared_comparison.json.
+
 Evidence in the updated repository — mechanics/coupon_refinement.py, mechanics/check_coupons.py and mechanics/coupon_results/audit.json. All six histories passed the numerical history checks and reached a 10% reaction drop. No convergence claim is made.
 
 ### Five matched shell checks on new designs
