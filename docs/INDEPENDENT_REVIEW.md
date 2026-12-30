@@ -15,7 +15,7 @@ This file contains the main evidence and decisions even if repository access cha
 - **Benchmark replication.** Against four published numerical peaks, shell errors range from +1.88% to −9.89%. Single thick and overlap are the largest deficits. Mesh refinement of an independent unreinforced coupon still changes the peak by 11.14% on the last refinement.
 - **Prediction.** A nonlinear ensemble reached 1.77% peak error on an internal holdout and 7.56% on five selected shell cases. Different designs and different solvers contribute to that gap. Five selected cases cannot estimate general deployment error.
 - **Design claim.** The mean paired gain was 1.92% with a resampling interval spanning zero. The next decision depends on whether the ranking survives changes in discretization, grips and damage evolution. Errors from different comparisons cannot simply be subtracted from the gain.
-- **Immediate work.** Investigate damage localization across meshes, recover the failed job diagnostics, then run the three controlled shell variants before expanding the expensive training set. SSH timed out during the latest check. Remote execution status remains unverified.
+- **Immediate work.** Test whether regularizing damage evolution stabilizes the measured damage footprint, recover the failed job diagnostics, then run the three controlled shell variants before expanding the expensive training set. SSH timed out during the latest check. Remote execution status remains unverified.
 - **How to review.** Sections 3–6 give the evidence, sections 7–9 separate completed work from planned tests and identify the files, and section 10 gives the questions. Please flag any claim that depends on unavailable source data.
 
 ## 1. What we want to learn
@@ -137,7 +137,23 @@ Every reached threshold preserved the highest recorded force through 3 mm. Thus 
 
 ![Reaction and cumulative damage flags for three meshes](../mechanics/coupon_results/extended.png)
 
-At peak, displacement fell from 1.589 to 1.247 to 1.104 mm with refinement. Interfiber flags per 100 element-orientation sites at those respective peaks fell from 16.58 to 5.65 to 3.15. At a common 3 mm the corresponding counts were 22.50, 15.96 and 17.57. Each cell has three orientation sites. Positive and negative sign flags count separately. These counts are unweighted and the peaks occur at different displacements, so they cannot establish physical crack area or localization width. The next diagnostic should map damaged area and distance from the hole at matched displacements, including immediately before and after the first large drop. Reproduce with mechanics/plot_extended.py.
+At peak, displacement fell from 1.589 to 1.247 to 1.104 mm with refinement. Interfiber flags per 100 element-orientation sites at those respective peaks fell from 16.58 to 5.65 to 3.15. At a common 3 mm the corresponding counts were 22.50, 15.96 and 17.57. Each cell has three orientation sites. Positive and negative sign flags count separately. These counts are unweighted and the peaks occur at different displacements, so they cannot establish physical crack area or localization width. Reproduce with mechanics/plot_extended.py.
+
+### Where damage develops across meshes
+
+![Central 54 mm of the 200 mm coupon at matched displacements and mesh-specific events](../mechanics/coupon_results/localization.png)
+
+Each replay matched the archived reaction trajectory and all mode counts across 200, 385 and 1,058 updates respectively. Each entry below measures projected cell area in square millimeters with at least one interfiber flag, counted once per cell. The central 150 mm excludes the outermost 25 mm at each end. The figure zooms further into the hole. The peak and settled drop columns show different states at the same imposed displacement on each mesh.
+
+| Elements | Central at 1 mm | Central at own peak | Central at 1.6 mm | Ends at 1.6 mm | Central at 3 mm |
+|---|---:|---:|---:|---:|---:|
+| 1,600 | 66.45 | 1,199.10 | 1,255.36 | 75.00 | 1,263.02 |
+| 6,400 | 69.90 | 323.39 | 668.90 | 18.75 | 678.22 |
+| 25,600 | 65.07 | 156.33 | 459.04 | 9.38 | 624.95 |
+
+The three central footprints are similar at 1 mm before any fiber flags. At 1.6 mm the central footprint is 31% smaller on the fine mesh than on the middle mesh. Only about 4% of the full difference in interfiber area between these two meshes lies in the end zones. All fiber flags remained within the central region. Grip effects on stress redistribution remain possible. The trend also depends on mode and displacement. At 1.6 mm the fine mesh has more projected fiber damage than the middle mesh (137.54 versus 121.56 square millimeters).
+
+These are model footprints. They measure neither physical crack surface nor dissipated energy. Compare the same outputs under a controlled change in the damage law while keeping grips, mesh sequence, strengths and event updates fixed. Preserve the original three histories as controls. Reproduce with mechanics/replay_damage.py and mechanics/localization.py. The archived activation arrays also allow regenerating the figure without rerunning the solver. See mechanics/coupon_results/localization.json for the whole plate, split areas and area-weighted distances of cell centers from the nominal hole edge.
 
 ### Five matched shell checks on new designs
 
