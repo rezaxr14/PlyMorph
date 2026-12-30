@@ -91,6 +91,16 @@ The first direct refinement study used full-plane circular-hole meshes with 1,60
 
 **Fixed-boundary control.** Splitting each of the 1,600 thin coupon elements into four while preserving the original polygon produced 10.96035 kN onset and 22.22691 kN peak. The independently remeshed 6,400-element model produced 10.95515 and 22.21659 kN. The peak difference between the fine meshes was 0.0465%, versus a 3.875 kN shift from the coarse model. Changing the polygonal boundary therefore explains little of this first refinement. Stress sampling and progressive localization still need to be separated. See mechanics/nested_coupon.py and mechanics/coupon_results/nested_12.json.
 
+**Shared-damage diagnostic.** We held the 6,400-element nested displacement mesh and polygon fixed. In the shared variants each failure flag is propagated to the four children of a parent for that orientation and mode before re-equilibration. The averaging variant applies the failure indices to area-weighted child centroid stresses in ply axes. See mechanics/shared_coupon.py and the shared_any and shared_mean histories under mechanics/coupon_results.
+
+| Trigger and damage extent | Onset kN | Fiber onset kN | Peak kN | Displacement at peak mm |
+|---|---:|---:|---:|---:|
+| Child centroid, independent flags | 10.960 | 20.334 | 22.227 | 1.247 |
+| Any child centroid, shared flags | 10.960 | 20.273 | 22.546 | 1.442 |
+| Mean parent stress, shared flags | 12.012 | 21.896 | 27.441 | 1.678 |
+
+Sharing alone changed the peak by +1.43% but substantially shifted the displacement at peak. Switching the trigger to averaged stress with shared flags changed the peak by +21.71% relative to the any-child case. This is one diagnostic comparison. The two effects interact, and a mesh-defined averaging region is not an independently identified physical length. Do not substitute this variant for the baseline without independent evidence.
+
 Evidence in the updated repository — mechanics/coupon_refinement.py, mechanics/check_coupons.py and mechanics/coupon_results/audit.json. All six histories passed the numerical history checks and reached a 10% reaction drop. No convergence claim is made.
 
 ### Five matched shell checks on new designs

@@ -67,6 +67,8 @@ The analytical value was 2.9610. Graded meshes with 1,660, 6,560 and 14,820 elem
 
 For the unreinforced 20 mm opening, meshes of 1,600, 6,400 and 25,600 elements gave thin peaks of 26.09, 22.22 and 19.99 kN. Thick peaks doubled exactly because each ply count doubled. Relative to the finer mesh, onset differences were 10.00\% and 5.07\%, and peak differences were 17.44\% and 11.14\%. Neither refinement met the respective 3\% and 2\% thresholds.
 
+Preserving the coarse polygon while subdividing each element into four gave a thin peak of 22.23 kN. Propagating each damage flag to all four children when any child triggered it gave 22.55 kN. Applying the criterion to their area-weighted mean ply stress instead gave 27.44 kN. These diagnostic rules lack an independently calibrated length.
+
 \subhead{Compression and shear transition}
 With $p=0.30$, $q=0.25$ and shear strength $S=79$ MPa, the B/C transition at transverse stress $-Sq/p$ and shear stress $S\sqrt{1+2q}$ gives limiting indices 1.0000 and 1.1369. Setting $q(1+q)=p|Y_C|/(2S)$ gives $q=0.33439$ and removes the jump. Both versions reproduced the pure strengths and passed a positive scaling check on 1,000 random stress states. On the five shortlisted layouts this change left onset and peak loads unchanged to numerical precision. The final number of matrix compression flags for seed 731 fell from 296 to 288.
 
