@@ -50,7 +50,7 @@ class Mixed(IntegratedCoupon):
         strain = np.einsum('eij,ej->ei',self.B,u[self.dofs])
         return k,np.einsum('aij,aj->ai',self.T,strain[self.e])@Q.T
 
-def run(level,du=.01):
+def run(level,du=.01,max_iter=100):
     args = coupon(level,12)
     nodes,cells,angles,_ = args
     model = Mixed(*args)
@@ -64,7 +64,7 @@ def run(level,du=.01):
     result = dict(level=level,du=du,history=history,status='limit',peak_N=None)
     for u in np.linspace(onset,3,int(np.ceil((3-onset)/du))+1):
         guess = state[0]
-        for iteration in range(100):
+        for iteration in range(max_iter):
             proposed,bad = trial(stress*u,length,state)
             if bad:
                 j = bad['site']
@@ -84,7 +84,10 @@ def run(level,du=.01):
             result.update(status='iteration_limit',trial_mm=float(u),error=float(err))
         if result['status']!='limit':
             break
-    path = out/f'mixed_{level}_{du}.json'
+    suffix = '' if max_iter==100 else f'_iter{max_iter}'
+    if suffix:
+        result['max_iter'] = max_iter
+    path = out/f'mixed_{level}_{du}{suffix}.json'
     path.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
     print(path.name,result['status'],history[-1],result.get('failure'),flush=True)
 
