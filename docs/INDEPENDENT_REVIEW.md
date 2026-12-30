@@ -2,11 +2,21 @@
 
 **Snapshot date** 2026-12-30, workstation clock. **Status** Research in progress. The current manuscript is a 12-page working draft. No claim of experimental validation, publication readiness or generally superior reinforcement is justified yet.
 
-- [Frozen evidence and code](https://github.com/rezaxr14/PlyMorph/tree/8047d26a7403fac5615ad1157a6794db11abdbff) · [PDF at that revision](https://github.com/rezaxr14/PlyMorph/blob/8047d26a7403fac5615ad1157a6794db11abdbff/paper/draft.pdf) · [Live repository](https://github.com/rezaxr14/PlyMorph)
+- [Earlier frozen evidence and code](https://github.com/rezaxr14/PlyMorph/tree/8047d26a7403fac5615ad1157a6794db11abdbff) · [PDF at that revision](https://github.com/rezaxr14/PlyMorph/blob/8047d26a7403fac5615ad1157a6794db11abdbff/paper/draft.pdf) · [Live repository](https://github.com/rezaxr14/PlyMorph)
 - [Public simulation and model archive](https://huggingface.co/datasets/Reza-Nadimi/polymorph) · [Frozen solver database inventory](https://huggingface.co/datasets/Reza-Nadimi/polymorph/tree/aef60926a859317ef2965daa52d693208c32e367)
 - Base study as cited in the draft — Kaya and Sonmez (2025), *Optimum local reinforcements for maximum strength of composite plates with a cutout*, [DOI 10.1007/s00158-025-04041-8](https://doi.org/10.1007/s00158-025-04041-8). Source verification for the final manuscript remains open.
 
 This file contains the main evidence and decisions even if repository access changes. Paths refer to the frozen Git revision except for the subsequent coupon update, which accompanies this file. This is a review brief, not a request to execute code or access a private server.
+
+## Decision summary for the reviewer
+
+**Main decision.** Can we trust the simulated strength differences enough to rank new reinforcement layouts? Our current answer is provisional. The pipeline runs from design generation through nonlinear prediction and selected Abaqus checks. The mechanical uncertainty is large compared with the apparent design advantage.
+
+- **Benchmark replication.** Against four published numerical peaks, shell errors range from +1.88% to −9.89%. Single thick and overlap are the largest deficits. Mesh refinement of an independent unreinforced coupon still changes the peak by 11.14% on the last refinement.
+- **Prediction.** A nonlinear ensemble reached 1.77% peak error on an internal holdout and 7.56% on five selected shell cases. Different designs and different solvers contribute to that gap. Five selected cases cannot estimate general deployment error.
+- **Design claim.** The mean paired gain was 1.92% with a resampling interval spanning zero. The next decision depends on whether the ranking survives changes in discretization, grips and damage evolution. Errors from different comparisons cannot simply be subtracted from the gain.
+- **Immediate work.** Finish the fine coupon continuation, recover the failed job diagnostics, then run the three controlled shell variants before expanding the expensive training set. SSH timed out during the latest check. Remote execution status remains unverified.
+- **How to review.** Sections 3–6 give the evidence, sections 7–9 separate completed work from planned tests and identify the files, and section 10 gives the questions. Please flag any claim that depends on unavailable source data.
 
 ## 1. What we want to learn
 
@@ -111,6 +121,18 @@ Sharing alone changed the peak by +1.43% but substantially shifted the displacem
 Averaging stabilized onset but did not stabilize peak. On the union of saved event displacements the first post-update force difference exceeding 5% of the fine peak occurred at 1.083 mm for any child and 1.447 mm for mean stress. Work to the shorter trajectory endpoint differed by less than 1% in each pair, despite much larger differences in peak displacement. This comparison ends at the first major drop of the shorter history. It is not a post-peak energy balance. Both diagnostic rules still fail the 2% peak target. See mechanics/check_shared.py and mechanics/coupon_results/shared_comparison.json.
 
 Evidence in the updated repository — mechanics/coupon_refinement.py, mechanics/check_coupons.py and mechanics/coupon_results/audit.json. All six histories passed the numerical history checks and reached a 10% reaction drop. No convergence claim is made.
+
+### Does stopping at a 10% load drop hide later peaks?
+
+We continued the thin unreinforced membrane histories to 3 mm and checked every shared history entry against the saved run. Separately, we audited five completed Abaqus histories for new reinforced designs. At each recorded point we compared the reaction to the highest reaction so far. This catches a temporary drop followed by a higher peak. Looking only after the global maximum would miss that possibility.
+
+| History | Maximum kN | Reaction at 3 mm, kN | External work to 3 mm, J | Drop thresholds reached |
+|---|---:|---:|---:|---|
+| Thin, 1,600 elements | 26.092 | 16.134 | 45.173 | 5, 10, 15, 20, 30% |
+| Thin, 6,400 elements | 22.217 | 15.180 | 43.251 | 5, 10, 15, 20, 30% |
+| Shells 731–735, range | 39.983–45.801 | 13.612–18.042 | 57.186–73.096 | 5, 10, 15, 20, 30, 50% |
+
+Every reached threshold preserved the highest recorded force through 3 mm. Thus the stopping rule cannot explain the peak difference between the two completed membrane continuations. The 25,600-element continuation is pending. Work is the trapezoidal integral of reaction over displacement and includes stored energy. It cannot be interpreted as fracture energy. The shell cases differ in geometry from the coupons and are a separate check of the reporting rule. See mechanics/check_drops.py and mechanics/coupon_results/drop_audit.json.
 
 ### Five matched shell checks on new designs
 
