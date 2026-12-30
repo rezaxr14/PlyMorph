@@ -15,7 +15,7 @@ This file contains the main evidence and decisions even if repository access cha
 - **Benchmark replication.** Against four published numerical peaks, shell errors range from +1.88% to −9.89%. Single thick and overlap are the largest deficits. Mesh refinement of an independent unreinforced coupon still changes the peak by 11.14% on the last refinement.
 - **Prediction.** A nonlinear ensemble reached 1.77% peak error on an internal holdout and 7.56% on five selected shell cases. Different designs and different solvers contribute to that gap. Five selected cases cannot estimate general deployment error.
 - **Design claim.** The mean paired gain was 1.92% with a resampling interval spanning zero. The next decision depends on whether the ranking survives changes in discretization, grips and damage evolution. Errors from different comparisons cannot simply be subtracted from the gain.
-- **Immediate work.** Finish the fine coupon continuation, recover the failed job diagnostics, then run the three controlled shell variants before expanding the expensive training set. SSH timed out during the latest check. Remote execution status remains unverified.
+- **Immediate work.** Investigate damage localization across meshes, recover the failed job diagnostics, then run the three controlled shell variants before expanding the expensive training set. SSH timed out during the latest check. Remote execution status remains unverified.
 - **How to review.** Sections 3–6 give the evidence, sections 7–9 separate completed work from planned tests and identify the files, and section 10 gives the questions. Please flag any claim that depends on unavailable source data.
 
 ## 1. What we want to learn
@@ -130,9 +130,14 @@ We continued the thin unreinforced membrane histories to 3 mm and checked every 
 |---|---:|---:|---:|---|
 | Thin, 1,600 elements | 26.092 | 16.134 | 45.173 | 5, 10, 15, 20, 30% |
 | Thin, 6,400 elements | 22.217 | 15.180 | 43.251 | 5, 10, 15, 20, 30% |
+| Thin, 25,600 elements | 19.990 | 12.314 | 39.384 | 5, 10, 15, 20, 30% |
 | Shells 731–735, range | 39.983–45.801 | 13.612–18.042 | 57.186–73.096 | 5, 10, 15, 20, 30, 50% |
 
-Every reached threshold preserved the highest recorded force through 3 mm. Thus the stopping rule cannot explain the peak difference between the two completed membrane continuations. The 25,600-element continuation is pending. Work is the trapezoidal integral of reaction over displacement and includes stored energy. It cannot be interpreted as fracture energy. The shell cases differ in geometry from the coupons and are a separate check of the reporting rule. See mechanics/check_drops.py and mechanics/coupon_results/drop_audit.json.
+Every reached threshold preserved the highest recorded force through 3 mm. Thus the stopping rule cannot explain the peak difference across the three membrane meshes. From 6,400 to 25,600 elements, peak load changed by 11.14% and external work by 9.82%, relative to the finer result. Work is the trapezoidal integral of reaction over displacement and includes stored energy. It cannot be interpreted as fracture energy. The shell cases differ in geometry from the coupons and are a separate check of the reporting rule. See mechanics/check_drops.py and mechanics/coupon_results/drop_audit.json.
+
+![Reaction and cumulative damage flags for three meshes](../mechanics/coupon_results/extended.png)
+
+At peak, displacement fell from 1.589 to 1.247 to 1.104 mm with refinement. Interfiber flags per 100 element-orientation sites at those respective peaks fell from 16.58 to 5.65 to 3.15. At a common 3 mm the corresponding counts were 22.50, 15.96 and 17.57. Each cell has three orientation sites. Positive and negative sign flags count separately. These counts are unweighted and the peaks occur at different displacements, so they cannot establish physical crack area or localization width. The next diagnostic should map damaged area and distance from the hole at matched displacements, including immediately before and after the first large drop. Reproduce with mechanics/plot_extended.py.
 
 ### Five matched shell checks on new designs
 
