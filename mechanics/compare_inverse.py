@@ -32,8 +32,9 @@ def compare(case):
     assert len(t)==s['history_points'] and np.all(np.diff(t)>0)
     np.testing.assert_allclose(u,3*t,atol=1e-6)
     assert t[0]==0 and t[-1]==1 and f.max()==s['peak_reaction_N']
-    peak=f.argmax()
-    drop=peak+np.flatnonzero(f[peak:]<=.9*f[peak])[0]
+    drop=np.flatnonzero((u>0)&(f<=.9*np.maximum.accumulate(f)))[0]
+    peak=f[:drop].argmax()
+    assert f[peak]==f.max(), 'Later higher peak requires separate reporting'
     j=next(i for i,d in enumerate(damage) if sum(d['counts']))
     assert j>0
     bounds=[d['time'] for d in damage[j-1:j+1]]
