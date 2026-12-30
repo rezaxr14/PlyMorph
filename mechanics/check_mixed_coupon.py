@@ -11,13 +11,20 @@ def inspect(path):
     assert (f>0).all() and (np.diff(u)>0).all()
     cap = r.get('max_iter',100)
     assert ((it>=0)&(it<cap)&(it==np.floor(it))).all()
-    ref = json.loads((out/f'extended_{level}.json').read_text())
+    columns = r.get('arm_columns')
+    if columns is None:
+        ref = json.loads((out/f'extended_{level}.json').read_text())
+    else:
+        from membrane import solve
+        args = coupon(level,12,arm_columns=columns)
+        assert len(args[1])==r['elements']
+        ref = dict(first_N=solve(*args)['linear_fpf_N'])
     np.testing.assert_allclose(f[0],ref['first_N'],rtol=1e-8)
     grid = np.linspace(u[0],3,1+int(np.ceil((3-u[0])/r['du'])))
     np.testing.assert_allclose(u,grid[:len(u)],rtol=1e-12)
     row = dict(status=r['status'],accepted_points=len(h),last_mm=float(u[-1]),
                last_kN=float(f[-1]/1000),max_updates=int(it.max()))
-    if cap!=100:
+    if cap!=100 and columns is None:
         base = json.loads((out/f"mixed_{level}_{r['du']}.json").read_text())
         n = len(base['history'])
         np.testing.assert_allclose(h[:n],base['history'],rtol=1e-10)
@@ -36,7 +43,7 @@ def inspect(path):
         assert r['status']=='inadmissible_trial'
         bad = r['failure']
         rejected = bad['trial_mm']
-        nodes,cells,angles,_=coupon(level,12)
+        nodes,cells,angles,_=coupon(level,12,arm_columns=columns)
         cell,a = divmod(bad['site'],len(angles))
         xy = nodes[cells[cell]]
         np.testing.assert_allclose(xy.mean(0),bad['center_mm'])

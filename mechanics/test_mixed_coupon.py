@@ -31,3 +31,21 @@ class MixedTests(unittest.TestCase):
         ref,stress,_ = model.equilibrium(flags,np.ones((len(flags),2),bool))
         np.testing.assert_allclose(k,ref)
         np.testing.assert_allclose(s,stress,atol=1e-8)
+
+    def test_refined_arms(self):
+        from membrane import gradients
+        from check_bounded import limits
+        def parts(columns):
+            nodes,cells,_,_ = coupon(2,12,arm_columns=columns)
+            xy = nodes[cells]
+            core = abs(xy[:,:,0].mean(1))<25
+            area = 4*gradients(xy,0,0)[1]
+            self.assertAlmostEqual(area[~core].sum(),7500.)
+            return xy[core],np.sqrt(area[~core].max())
+        base,original = parts(None)
+        refined,length = parts(82)
+        np.testing.assert_array_equal(base,refined)
+        limit = limits()['tension']['sampled_min_mm']
+        self.assertGreater(original,limit)
+        self.assertLess(length,limit)
+        self.assertGreater(parts(81)[1],limit)

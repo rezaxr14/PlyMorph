@@ -50,15 +50,19 @@ class Mixed(IntegratedCoupon):
         strain = np.einsum('eij,ej->ei',self.B,u[self.dofs])
         return k,np.einsum('aij,aj->ai',self.T,strain[self.e])@Q.T
 
-def run(level,du=.01,max_iter=100):
-    args = coupon(level,12)
+def run(level,du=.01,max_iter=100,*,arm_columns=None):
+    args = coupon(level,12,arm_columns=arm_columns)
     nodes,cells,angles,_ = args
     model = Mixed(*args)
     length = np.sqrt(sum(det for _,det in model.quad))[model.e]
     state = tuple(np.zeros((len(length),4)) for _ in range(2))
     k,stress = model.solve(state[0])
     onset = 1/np.max(indices(stress))
-    ref = json.loads((out/f'extended_{level}.json').read_text())
+    if arm_columns is None:
+        ref = json.loads((out/f'extended_{level}.json').read_text())
+    else:
+        from membrane import solve
+        ref = dict(first_N=solve(*args)['linear_fpf_N'])
     np.testing.assert_allclose(k*onset,ref['first_N'],rtol=1e-8)
     history = [[float(onset),float(k*onset),0]]
     result = dict(level=level,du=du,history=history,status='limit',peak_N=None)
@@ -87,6 +91,9 @@ def run(level,du=.01,max_iter=100):
     suffix = '' if max_iter==100 else f'_iter{max_iter}'
     if suffix:
         result['max_iter'] = max_iter
+    if arm_columns is not None:
+        result.update(arm_columns=arm_columns,elements=len(cells))
+        suffix += f'_arms{arm_columns}'
     path = out/f'mixed_{level}_{du}{suffix}.json'
     path.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
     print(path.name,result['status'],history[-1],result.get('failure'),flush=True)

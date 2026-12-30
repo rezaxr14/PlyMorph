@@ -61,5 +61,19 @@
     "last_kN": 25.75914953570568,
     "max_updates": 85,
     "rejected_mm": 1.415888291581978
+  },
+  "mixed_2_0.01_iter500": {
+    "status": "inadmissible_trial",
+    "accepted_points": 84,
+    "last_mm": 1.415888291581978,
+    "last_kN": 25.905050008082657,
+    "max_updates": 155,
+    "shared_points": 83,
+    "extra_points": 1,
+    "updates_at_old_limit": 155,
+    "ratio": 0.8215880875817114,
+    "mode": 2,
+    "cell": 2419,
+    "rejected_mm": 1.4258512583015879
   }
 }
